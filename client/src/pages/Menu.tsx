@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import Hero from '@/components/Hero';
 import MenuItem from '@/components/MenuItem';
+import CocktailCard from '@/components/CocktailCard';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 import menuImage from '@assets/generated_images/Signature_dish_plating_58749fb9.png';
 import appetizerImage from '@assets/generated_images/Appetizer_platter_menu_56413eea.png';
 import dessertImage from '@assets/generated_images/Fusion_dessert_presentation_d266e284.png';
+import cocktailImage from '@assets/generated_images/Signature_cocktail_photography_6a47482c.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -128,11 +130,54 @@ export default function Menu() {
     },
   ];
 
+  const drinks = [
+    {
+      name: "Everest Sunset",
+      description: "A mesmerizing blend of premium whiskey, saffron syrup, and Himalayan herbs, garnished with crystallized ginger",
+      ingredients: ["Single Malt Whiskey", "Saffron Syrup", "Fresh Lime", "Himalayan Pink Salt", "Ginger"],
+      price: "NPR 1,200",
+      story: "Inspired by the golden hour views from Everest Base Camp, this cocktail captures the warmth and majesty of the Himalayas in every sip.",
+      isSignature: true,
+      image: cocktailImage
+    },
+    {
+      name: "Rhododendron Bliss",
+      description: "Vodka infused with Nepal's national flower, elderflower liqueur, fresh lemon, and sparkling wine",
+      ingredients: ["Rhododendron-infused Vodka", "Elderflower Liqueur", "Lemon", "Prosecco"],
+      price: "NPR 950",
+      story: "Celebrating Nepal's vibrant rhododendron forests, this floral cocktail is perfect for spring celebrations.",
+      isSignature: true,
+      image: cocktailImage
+    },
+    {
+      name: "Sherpa's Mojito",
+      description: "Traditional mojito elevated with Himalayan mint, fresh lychee, and a hint of cardamom",
+      ingredients: ["White Rum", "Himalayan Mint", "Lychee", "Lime", "Cardamom", "Soda"],
+      price: "NPR 850",
+      image: cocktailImage
+    },
+    {
+      name: "Yak Butter Old Fashioned",
+      description: "A bold twist on the classic with bourbon, house-made yak butter wash, and aromatic bitters",
+      ingredients: ["Bourbon", "Demerara Syrup", "Angostura Bitters", "Orange Peel"],
+      price: "NPR 1,100",
+      isSignature: true
+    },
+    {
+      name: "Himalayan Spice Margarita",
+      description: "Tequila meets Timur pepper, fresh lime, and agave, rim coated with Himalayan salt and chili",
+      ingredients: ["Tequila Reposado", "Timur Pepper", "Lime", "Agave", "Chili Salt"],
+      price: "NPR 900",
+      image: cocktailImage
+    },
+  ];
+
   const menuSections = [
-    { id: 'starters', label: 'Starters', items: starters },
-    { id: 'mains', label: 'Main Courses', items: mains },
-    { id: 'desserts', label: 'Desserts', items: desserts },
-    { id: 'kids', label: 'Kids Menu', items: kids },
+    { id: 'starters', label: 'Starters', items: starters, type: 'food' },
+    { id: 'mains', label: 'Main Courses', items: mains, type: 'food' },
+    { id: 'desserts', label: 'Desserts', items: desserts, type: 'food' },
+    { id: 'drinks', label: 'Drinks', items: drinks, type: 'drinks' },
+    { id: 'kids', label: 'Kids Menu', items: kids, type: 'food' },
   ];
 
   return (
@@ -148,7 +193,7 @@ export default function Menu() {
       <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 mb-12" data-testid="menu-tabs">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-12" data-testid="menu-tabs">
               {menuSections.map((section) => (
                 <TabsTrigger 
                   key={section.id} 
@@ -162,20 +207,37 @@ export default function Menu() {
 
             {menuSections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
-                  {section.items.map((item: any, index) => (
-                    <MenuItem
-                      key={index}
-                      name={item.name}
-                      description={item.description}
-                      price={item.price}
-                      category={section.label}
-                      isVegetarian={item.isVegetarian}
-                      isSpicy={item.isSpicy}
-                      image={item.image}
-                    />
-                  ))}
-                </div>
+                {section.type === 'drinks' ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+                    {section.items.map((item: any, index) => (
+                      <CocktailCard
+                        key={index}
+                        name={item.name}
+                        description={item.description}
+                        ingredients={item.ingredients}
+                        price={item.price}
+                        story={item.story}
+                        isSignature={item.isSignature}
+                        image={item.image}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+                    {section.items.map((item: any, index) => (
+                      <MenuItem
+                        key={index}
+                        name={item.name}
+                        description={item.description}
+                        price={item.price}
+                        category={section.label}
+                        isVegetarian={item.isVegetarian}
+                        isSpicy={item.isSpicy}
+                        image={item.image}
+                      />
+                    ))}
+                  </div>
+                )}
               </TabsContent>
             ))}
           </Tabs>
