@@ -23,13 +23,13 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 bg-[#F6F1E7] border-b border-border shadow-lg">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20 sm:h-24 md:h-28 lg:h-32 gap-2 sm:gap-4">
+        <div className="flex justify-between items-center h-24 sm:h-28 md:h-36 lg:h-44 gap-2 sm:gap-4">
           <Link href="/" data-testid="link-home">
             <div className="bg-[#F6F1E7] p-2 rounded-md">
               <img 
                 src={logoImage} 
                 alt="The Himalayan Fusion - Restro & Banquet" 
-                className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
+                className="h-20 sm:h-24 md:h-32 lg:h-40 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
                 data-testid="link-logo"
               />
             </div>
