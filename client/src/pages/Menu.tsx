@@ -40,6 +40,11 @@ import margaritaImage from '@assets/generated_images/Margarita_with_salt_rim_193
 import cosmopolitanImage from '@assets/generated_images/Cosmopolitan_cocktail_0a77c562.png';
 import pinaColadaImage from '@assets/generated_images/Pina_Colada_tropical_drink_80acbe7e.png';
 import drinksBarImage from '@assets/generated_images/Luxury_bar_cocktails_scene_706f20d6.png';
+import everestSunsetImage from '@assets/generated_images/Everest_Sunset_whiskey_cocktail_3dd37e3f.png';
+import rhododendronBlissImage from '@assets/generated_images/Rhododendron_Bliss_floral_cocktail_0055a249.png';
+import sherpaMojitoImage from '@assets/generated_images/Sherpa\'s_Mojito_with_lychee_4b3626fc.png';
+import yakButterOldFashionedImage from '@assets/generated_images/Yak_Butter_Old_Fashioned_618d89bc.png';
+import himalayanSpiceMargaritaImage from '@assets/generated_images/Himalayan_Spice_Margarita_2b6dc738.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -256,7 +261,7 @@ export default function Menu() {
       price: "NPR 1,200",
       story: "Inspired by the golden hour views from Everest Base Camp, this cocktail captures the warmth and majesty of the Himalayas in every sip.",
       isSignature: true,
-      image: cocktailImage
+      image: everestSunsetImage
     },
     {
       name: "Rhododendron Bliss",
@@ -265,28 +270,29 @@ export default function Menu() {
       price: "NPR 950",
       story: "Celebrating Nepal's vibrant rhododendron forests, this floral cocktail is perfect for spring celebrations.",
       isSignature: true,
-      image: cocktailImage
+      image: rhododendronBlissImage
     },
     {
       name: "Sherpa's Mojito",
       description: "Traditional mojito elevated with Himalayan mint, fresh lychee, and a hint of cardamom",
       ingredients: ["White Rum", "Himalayan Mint", "Lychee", "Lime", "Cardamom", "Soda"],
       price: "NPR 850",
-      image: cocktailImage
+      image: sherpaMojitoImage
     },
     {
       name: "Yak Butter Old Fashioned",
       description: "A bold twist on the classic with bourbon, house-made yak butter wash, and aromatic bitters",
       ingredients: ["Bourbon", "Demerara Syrup", "Angostura Bitters", "Orange Peel"],
       price: "NPR 1,100",
-      isSignature: true
+      isSignature: true,
+      image: yakButterOldFashionedImage
     },
     {
       name: "Himalayan Spice Margarita",
       description: "Tequila meets Timur pepper, fresh lime, and agave, rim coated with Himalayan salt and chili",
       ingredients: ["Tequila Reposado", "Timur Pepper", "Lime", "Agave", "Chili Salt"],
       price: "NPR 900",
-      image: cocktailImage
+      image: himalayanSpiceMargaritaImage
     },
     {
       name: "Long Island Iced Tea",
