@@ -68,15 +68,9 @@ export default function Contact() {
                       <h3 className="text-xl font-semibold text-foreground mb-3">Call Us</h3>
                       <div className="space-y-2 text-muted-foreground">
                         <p>
-                          <span className="font-medium text-foreground">Reservations:</span>{' '}
-                          <a href="tel:+97714567890" className="hover:text-primary" data-testid="link-phone-reservations">
-                            +977 1-4567890
-                          </a>
-                        </p>
-                        <p>
-                          <span className="font-medium text-foreground">General Inquiries:</span>{' '}
-                          <a href="tel:+97714567891" className="hover:text-primary" data-testid="link-phone-general">
-                            +977 1-4567891
+                          <span className="font-medium text-foreground">Restaurant:</span>{' '}
+                          <a href="tel:+977014974440" className="hover:text-primary" data-testid="link-phone-restaurant">
+                            +977-01-4974440
                           </a>
                         </p>
                       </div>
