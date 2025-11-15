@@ -10,6 +10,7 @@ import heroImage from '@assets/generated_images/Restaurant_interior_hero_image_a
 import dishImage from '@assets/generated_images/Signature_dish_plating_58749fb9.png';
 import appetizerImage from '@assets/generated_images/Appetizer_platter_menu_56413eea.png';
 import dessertImage from '@assets/generated_images/Fusion_dessert_presentation_d266e284.png';
+import bikashProfile from '@assets/bikash gurung_1763231891184.png';
 
 export default function Home() {
   return (
@@ -108,6 +109,7 @@ export default function Home() {
               author="Bikash Gurung"
               role="Food Critic, Kathmandu Post"
               rating={5}
+              image={bikashProfile}
             />
             <Testimonial
               quote="It is a nice place to hangout. It is located in 3rd floor so you can get a good view of the outside location. Food here is quiet amazing. The food quantity is of good portion. I had ordered pasta and the taste was nice sausy with a kick of spice and lots of chicken. The drinks here is amazing too. I had drank peach ice tea ani iced mocha.. thoes both were good and price also reasonable. Overall good food and place. Yes i do recommend this place for gatherings, group of friends, dates, or even going there single."

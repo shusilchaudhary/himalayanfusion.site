@@ -10,9 +10,10 @@ interface TestimonialProps {
   rating: number;
   expandable?: boolean;
   maxLength?: number;
+  image?: string;
 }
 
-export default function Testimonial({ quote, author, role, rating, expandable = false, maxLength = 150 }: TestimonialProps) {
+export default function Testimonial({ quote, author, role, rating, expandable = false, maxLength = 150, image }: TestimonialProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   
   const shouldTruncate = expandable && quote.length > maxLength;
@@ -48,9 +49,18 @@ export default function Testimonial({ quote, author, role, rating, expandable = 
           </button>
         )}
         
-        <div>
-          <p className="font-semibold text-sm sm:text-base text-foreground" data-testid={`text-testimonial-author-${author.toLowerCase().replace(/\s+/g, '-')}`}>{author}</p>
-          {role && <p className="text-xs sm:text-sm text-muted-foreground" data-testid="text-testimonial-role">{role}</p>}
+        <div className="flex items-center gap-3 sm:gap-4">
+          {image && (
+            <img 
+              src={image} 
+              alt={author}
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-primary/20"
+            />
+          )}
+          <div>
+            <p className="font-semibold text-sm sm:text-base text-foreground" data-testid={`text-testimonial-author-${author.toLowerCase().replace(/\s+/g, '-')}`}>{author}</p>
+            {role && <p className="text-xs sm:text-sm text-muted-foreground" data-testid="text-testimonial-role">{role}</p>}
+          </div>
         </div>
       </CardContent>
     </Card>
