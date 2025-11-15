@@ -17,15 +17,21 @@ export default function Footer() {
               Experience the perfect blend of traditional Himalayan flavors with modern culinary artistry.
             </p>
             <div className="flex gap-3">
-              <Button variant="outline" size="icon" data-testid="link-facebook">
-                <Facebook className="h-4 w-4" />
-              </Button>
-              <Button variant="outline" size="icon" data-testid="link-instagram">
-                <Instagram className="h-4 w-4" />
-              </Button>
-              <Button variant="outline" size="icon" data-testid="link-tripadvisor">
-                <SiTripadvisor className="h-4 w-4" />
-              </Button>
+              <a href="https://www.facebook.com/p/The-Himalayan-Fusion-Restro-100095686595086/" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="icon" data-testid="link-facebook">
+                  <Facebook className="h-4 w-4" />
+                </Button>
+              </a>
+              <a href="https://www.instagram.com/explore/locations/829132639/himalayan-fusion-restro-and-bar/" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="icon" data-testid="link-instagram">
+                  <Instagram className="h-4 w-4" />
+                </Button>
+              </a>
+              <a href="https://www.tripadvisor.com/Restaurant_Review-g8455211-d21291119-Reviews-Himalayan_Fusion_Restaurant_And_Bar-New_Lynn_North_Island.html" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="icon" data-testid="link-tripadvisor">
+                  <SiTripadvisor className="h-4 w-4" />
+                </Button>
+              </a>
             </div>
           </div>
 
