@@ -3,6 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
+import logoImage from '@assets/ChatGPT Image Nov 10, 2025, 04_35_45 AM_1763191084279.png';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -20,20 +21,16 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-background border-b border-border shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 sm:h-20 gap-2 sm:gap-4">
+    <nav className="sticky top-0 z-50 bg-[#1a1a1a] border-b border-border shadow-lg">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20 sm:h-24 md:h-28 lg:h-32 gap-2 sm:gap-4">
           <Link href="/" data-testid="link-home">
-            <div className="flex items-center gap-2 sm:gap-3 cursor-pointer hover-elevate rounded-md px-2 sm:px-3 py-2">
-              <div className="flex flex-col">
-                <h1 className="text-lg sm:text-xl md:text-2xl font-serif font-bold text-primary">
-                  Himalayan Fusion
-                </h1>
-                <p className="text-xs text-muted-foreground hidden sm:block">
-                  Restaurant • Banquet
-                </p>
-              </div>
-            </div>
+            <img 
+              src={logoImage} 
+              alt="The Himalayan Fusion - Restro & Banquet" 
+              className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
+              data-testid="link-logo"
+            />
           </Link>
 
           <div className="hidden xl:flex items-center gap-1 flex-wrap">
@@ -43,7 +40,7 @@ export default function Navbar() {
                   variant={location === link.href ? 'default' : 'ghost'}
                   size="sm"
                   data-testid={`link-${link.label.toLowerCase()}`}
-                  className={location === link.href ? '' : ''}
+                  className={location === link.href ? '' : 'text-white hover:text-primary'}
                 >
                   {link.label}
                 </Button>
