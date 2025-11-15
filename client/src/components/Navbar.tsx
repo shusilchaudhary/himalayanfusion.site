@@ -40,8 +40,9 @@ export default function Navbar() {
               <Link key={link.href} href={link.href}>
                 <Button
                   variant={location === link.href ? 'default' : 'ghost'}
-                  size="sm"
+                  size="default"
                   data-testid={`link-${link.label.toLowerCase()}`}
+                  className="text-base"
                 >
                   {link.label}
                 </Button>
@@ -51,7 +52,7 @@ export default function Navbar() {
 
           <div className="hidden md:block xl:hidden">
             <Link href="/reservations">
-              <Button size="sm" data-testid="button-reserve-tablet" className="text-xs sm:text-sm">
+              <Button size="default" data-testid="button-reserve-tablet" className="text-sm">
                 Reserve
               </Button>
             </Link>
@@ -59,7 +60,7 @@ export default function Navbar() {
 
           <div className="hidden xl:block">
             <Link href="/reservations">
-              <Button size="default" data-testid="button-reserve">
+              <Button size="default" data-testid="button-reserve" className="text-base">
                 Make Reservation
               </Button>
             </Link>
@@ -77,7 +78,7 @@ export default function Navbar() {
                   <Link key={link.href} href={link.href}>
                     <Button
                       variant={location === link.href ? 'default' : 'ghost'}
-                      className="w-full justify-start text-base"
+                      className="w-full justify-start text-lg"
                       onClick={() => setIsOpen(false)}
                       data-testid={`mobile-link-${link.label.toLowerCase()}`}
                     >
