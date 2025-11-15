@@ -345,7 +345,7 @@ export default function Menu() {
       <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-8 sm:mb-10 md:mb-12 bg-card border border-border p-2" data-testid="menu-tabs">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-10 sm:mb-12 md:mb-16 lg:mb-20 bg-card border border-border p-2" data-testid="menu-tabs">
               {menuSections.map((section) => (
                 <TabsTrigger 
                   key={section.id} 
@@ -360,9 +360,9 @@ export default function Menu() {
 
             {menuSections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
-                <div className="bg-card rounded-lg border border-border p-6 sm:p-8 md:p-10 lg:p-12 shadow-sm">
+                <div className="bg-card rounded-lg border border-border p-8 sm:p-10 md:p-12 lg:p-16 shadow-sm">
                   {section.type === 'drinks' ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
                       {section.items.map((item: any, index) => (
                         <CocktailCard
                           key={index}
@@ -377,7 +377,7 @@ export default function Menu() {
                       ))}
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
                       {section.items.map((item: any, index) => (
                         <MenuItem
                           key={index}
