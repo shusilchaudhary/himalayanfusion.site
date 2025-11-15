@@ -19,6 +19,18 @@ import tandooriMainImage from '@assets/generated_images/Full_tandoori_chicken_ma
 import babyPizzaImage from '@assets/generated_images/Baby_pizza_for_kids_a7e365b6.png';
 import kidsNuggetsImage from '@assets/generated_images/Kids_chicken_nuggets_f907e327.png';
 import friesImage from '@assets/generated_images/Golden_French_fries_4923de9a.png';
+import pakoraImage from '@assets/generated_images/Vegetable_pakora_with_chutneys_572ffaf7.png';
+import sherpaSoupImage from '@assets/generated_images/Sherpa_noodle_soup_0da0c996.png';
+import paneerTikkaImage from '@assets/generated_images/Paneer_tikka_platter_eb9779aa.png';
+import dalBhatImage from '@assets/generated_images/Dal_Bhat_thali_meal_e37cf0c0.png';
+import yakBurgerImage from '@assets/generated_images/Yak_burger_with_fries_4b4cdaff.png';
+import thakaliThaliImage from '@assets/generated_images/Vegetable_Thakali_thali_c558bc72.png';
+import butterChickenImage from '@assets/generated_images/Butter_chicken_masala_9a035198.png';
+import grilledTroutImage from '@assets/generated_images/Grilled_Himalayan_trout_3b651ed6.png';
+import miniMomosImage from '@assets/generated_images/Mini_chicken_momos_f403ef82.png';
+import naanPizzaImage from '@assets/generated_images/Butter_naan_pizza_784b5fc0.png';
+import mildCurryImage from '@assets/generated_images/Mild_chicken_curry_rice_84def02c.png';
+import lassiImage from '@assets/generated_images/Sweet_lassi_drink_0cd463a6.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -35,20 +47,23 @@ export default function Menu() {
       name: "Crispy Vegetable Pakora",
       description: "Golden-fried fritters of seasonal vegetables in chickpea batter, served with tamarind and mint chutneys",
       price: "NPR 550",
-      isVegetarian: true
+      isVegetarian: true,
+      image: pakoraImage
     },
     {
       name: "Sherpa Soup",
       description: "Hearty traditional soup with hand-pulled noodles, vegetables, and your choice of chicken or tofu in aromatic broth",
       price: "NPR 650",
-      isVegetarian: false
+      isVegetarian: false,
+      image: sherpaSoupImage
     },
     {
       name: "Spiced Paneer Tikka",
       description: "Cottage cheese marinated in yogurt and spices, grilled to perfection with bell peppers and onions",
       price: "NPR 750",
       isVegetarian: true,
-      isSpicy: true
+      isSpicy: true,
+      image: paneerTikkaImage
     },
     {
       name: "Chicken Tandoori (Starter Portion)",
@@ -83,29 +98,34 @@ export default function Menu() {
     {
       name: "Dal Bhat Power",
       description: "Traditional Nepali staple: lentil soup, steamed rice, seasonal vegetables, pickle, and your choice of chicken or fish curry",
-      price: "NPR 950"
+      price: "NPR 950",
+      image: dalBhatImage
     },
     {
       name: "Fusion Yak Burger",
       description: "Premium yak meat patty with caramelized onions, aged cheddar, and chili aioli on artisan bun, served with herb fries",
       price: "NPR 1,250",
-      isSpicy: true
+      isSpicy: true,
+      image: yakBurgerImage
     },
     {
       name: "Vegetable Thakali Thali",
       description: "Complete vegetarian feast with rice, dal, mixed vegetables, pickles, papad, and dessert—a celebration of Thakali cuisine",
       price: "NPR 850",
-      isVegetarian: true
+      isVegetarian: true,
+      image: thakaliThaliImage
     },
     {
       name: "Butter Chicken Masala",
       description: "Tender chicken simmered in rich tomato-cream sauce with aromatic spices, served with garlic naan and fragrant basmati",
-      price: "NPR 1,150"
+      price: "NPR 1,150",
+      image: butterChickenImage
     },
     {
       name: "Grilled Trout Himalayan Style",
       description: "Fresh mountain trout marinated with lemon, herbs, and spices, grilled and served with steamed vegetables and lemon butter",
-      price: "NPR 1,450"
+      price: "NPR 1,450",
+      image: grilledTroutImage
     },
     {
       name: "Biryani",
@@ -174,23 +194,27 @@ export default function Menu() {
     {
       name: "Mini Chicken Momos",
       description: "Kid-sized portions of our famous chicken dumplings with mild tomato chutney",
-      price: "NPR 450"
+      price: "NPR 450",
+      image: miniMomosImage
     },
     {
       name: "Butter Naan Pizza",
       description: "Crispy naan bread topped with tomato sauce, mozzarella, and your choice of vegetables or chicken",
-      price: "NPR 550"
+      price: "NPR 550",
+      image: naanPizzaImage
     },
     {
       name: "Mild Chicken Curry & Rice",
       description: "Tender chicken in a creamy, non-spicy tomato sauce served with steamed rice",
-      price: "NPR 650"
+      price: "NPR 650",
+      image: mildCurryImage
     },
     {
       name: "Sweet Lassi",
       description: "Refreshing yogurt drink sweetened with honey and a touch of cardamom",
       price: "NPR 300",
-      isVegetarian: true
+      isVegetarian: true,
+      image: lassiImage
     },
     {
       name: "Baby Pizza",
