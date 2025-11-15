@@ -39,6 +39,7 @@ import mojitoImage from '@assets/generated_images/Classic_Mojito_cocktail_ba3811
 import margaritaImage from '@assets/generated_images/Margarita_with_salt_rim_193ea1ac.png';
 import cosmopolitanImage from '@assets/generated_images/Cosmopolitan_cocktail_0a77c562.png';
 import pinaColadaImage from '@assets/generated_images/Pina_Colada_tropical_drink_80acbe7e.png';
+import drinksBarImage from '@assets/generated_images/Luxury_bar_cocktails_scene_706f20d6.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -362,20 +363,37 @@ export default function Menu() {
               <TabsContent key={section.id} value={section.id} className="mt-0">
                 <div className="bg-card rounded-lg border border-border p-8 sm:p-10 md:p-12 lg:p-16 shadow-sm">
                   {section.type === 'drinks' ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
-                      {section.items.map((item: any, index) => (
-                        <CocktailCard
-                          key={index}
-                          name={item.name}
-                          description={item.description}
-                          ingredients={item.ingredients}
-                          price={item.price}
-                          story={item.story}
-                          isSignature={item.isSignature}
-                          image={item.image}
+                    <>
+                      <div className="mb-8 sm:mb-10 md:mb-12 rounded-lg overflow-hidden">
+                        <img 
+                          src={drinksBarImage} 
+                          alt="Luxury Bar & Cocktails at Himalayan Fusion"
+                          className="w-full h-48 sm:h-56 md:h-64 lg:h-80 object-cover"
                         />
-                      ))}
-                    </div>
+                      </div>
+                      <div className="mb-6 sm:mb-8 text-center">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground mb-3 sm:mb-4">
+                          Premium Cocktails & Beverages
+                        </h2>
+                        <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
+                          Experience our expertly crafted cocktails, blending traditional Himalayan flavors with classic mixology
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
+                        {section.items.map((item: any, index) => (
+                          <CocktailCard
+                            key={index}
+                            name={item.name}
+                            description={item.description}
+                            ingredients={item.ingredients}
+                            price={item.price}
+                            story={item.story}
+                            isSignature={item.isSignature}
+                            image={item.image}
+                          />
+                        ))}
+                      </div>
+                    </>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
                       {section.items.map((item: any, index) => (
