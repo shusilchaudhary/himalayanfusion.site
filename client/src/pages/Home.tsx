@@ -104,7 +104,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             <Testimonial
-              quote="The fusion of traditional Himalayan spices with modern techniques creates an unforgettable dining experience. Every dish tells a story, and the ambiance is simply enchanting!"
+              quote="There's nothing more satisfying than indulging in delicious food and refreshing beverages that delight the senses and nourish the soul. From savory starters to sweet desserts, and from vibrant juices to rich coffees, great food and drink bring people together and create memorable experiences."
               author="Bikash Gurung"
               role="Food Critic, Kathmandu Post"
               rating={5}
