@@ -30,7 +30,7 @@ export default function Navbar() {
                   Himalayan Fusion
                 </h1>
                 <p className="text-xs text-muted-foreground hidden sm:block">
-                  Restaurant • Bar • Lounge
+                  Restaurant • Banquet
                 </p>
               </div>
             </div>
