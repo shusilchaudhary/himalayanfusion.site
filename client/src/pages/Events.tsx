@@ -3,6 +3,12 @@ import EventCard from '@/components/EventCard';
 
 import eventImage from '@assets/generated_images/Live_music_event_cc92a8cf.png';
 import birthdayImage from '@assets/stock_images/young_woman_birthday_db937fe5.jpg';
+import acousticNightImage from '@assets/generated_images/Live_acoustic_music_night_086762f8.png';
+import valentinesDinnerImage from '@assets/generated_images/Valentine\'s_romantic_dinner_1737e2ba.png';
+import whiskeyTastingImage from '@assets/generated_images/Whiskey_tasting_experience_69e931a5.png';
+import jazzBrunchImage from '@assets/generated_images/Jazz_brunch_event_ba4afda5.png';
+import chefsTableImage from '@assets/generated_images/Chef\'s_table_experience_e3a4a8cb.png';
+import holiCelebrationImage from '@assets/generated_images/Holi_festival_celebration_41ef7343.png';
 
 export default function Events() {
   const upcomingEvents = [
@@ -22,7 +28,7 @@ export default function Events() {
       time: "7:00 PM - 10:00 PM",
       location: "Himalayan Fusion Lounge",
       category: "Live Music",
-      image: eventImage
+      image: acousticNightImage
     },
     {
       title: "Valentine's Special Dinner",
@@ -31,7 +37,7 @@ export default function Events() {
       time: "6:00 PM - 11:00 PM",
       location: "Main Dining Room",
       category: "Special Event",
-      image: eventImage
+      image: valentinesDinnerImage
     },
     {
       title: "Whiskey Tasting Experience",
@@ -39,7 +45,8 @@ export default function Events() {
       date: new Date('2025-02-21'),
       time: "8:00 PM - 10:30 PM",
       location: "Premium Bar",
-      category: "Tasting Event"
+      category: "Tasting Event",
+      image: whiskeyTastingImage
     },
     {
       title: "Sunday Jazz Brunch",
@@ -48,7 +55,7 @@ export default function Events() {
       time: "10:00 AM - 2:00 PM",
       location: "Main Dining Room",
       category: "Brunch & Music",
-      image: eventImage
+      image: jazzBrunchImage
     },
     {
       title: "Chef's Table Experience",
@@ -56,7 +63,8 @@ export default function Events() {
       date: new Date('2025-03-01'),
       time: "7:00 PM - 10:00 PM",
       location: "Private Chef's Table",
-      category: "Exclusive Dining"
+      category: "Exclusive Dining",
+      image: chefsTableImage
     },
     {
       title: "Holi Color Festival Celebration",
@@ -65,7 +73,7 @@ export default function Events() {
       time: "12:00 PM - 6:00 PM",
       location: "Garden Terrace",
       category: "Cultural Festival",
-      image: eventImage
+      image: holiCelebrationImage
     },
   ];
 
