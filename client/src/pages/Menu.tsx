@@ -34,6 +34,11 @@ import lassiImage from '@assets/generated_images/Sweet_lassi_drink_0cd463a6.png'
 import jujuDhauImage from '@assets/generated_images/Juju_Dhau_cheesecake_fusion_30f5b869.png';
 import chocolateLavaImage from '@assets/generated_images/Chocolate_lava_cake_d62a45d3.png';
 import selRotiImage from '@assets/generated_images/Sel_Roti_ice_cream_4e64af42.png';
+import longIslandImage from '@assets/generated_images/Long_Island_Iced_Tea_50552774.png';
+import mojitoImage from '@assets/generated_images/Classic_Mojito_cocktail_ba3811ec.png';
+import margaritaImage from '@assets/generated_images/Margarita_with_salt_rim_193ea1ac.png';
+import cosmopolitanImage from '@assets/generated_images/Cosmopolitan_cocktail_0a77c562.png';
+import pinaColadaImage from '@assets/generated_images/Pina_Colada_tropical_drink_80acbe7e.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -281,6 +286,41 @@ export default function Menu() {
       ingredients: ["Tequila Reposado", "Timur Pepper", "Lime", "Agave", "Chili Salt"],
       price: "NPR 900",
       image: cocktailImage
+    },
+    {
+      name: "Long Island Iced Tea",
+      description: "A bold and balanced blend of vodka, rum, gin, tequila, and triple sec with a splash of cola for a smooth finish",
+      ingredients: ["Vodka", "White Rum", "Gin", "Tequila", "Triple Sec", "Cola", "Lemon"],
+      price: "NPR 950",
+      image: longIslandImage
+    },
+    {
+      name: "Classic Mojito",
+      description: "Refreshing Cuban favorite with white rum, fresh mint, lime juice, sugar, and sparkling soda water",
+      ingredients: ["White Rum", "Fresh Mint", "Lime Juice", "Sugar", "Soda Water"],
+      price: "NPR 750",
+      image: mojitoImage
+    },
+    {
+      name: "Margarita",
+      description: "Vibrant tequila cocktail with fresh lime juice and triple sec, served with a classic salted rim",
+      ingredients: ["Tequila", "Triple Sec", "Fresh Lime Juice", "Salt Rim"],
+      price: "NPR 800",
+      image: margaritaImage
+    },
+    {
+      name: "Cosmopolitan",
+      description: "Sophisticated blend of vodka, cranberry juice, cointreau, and fresh lime, served in a chilled martini glass",
+      ingredients: ["Vodka", "Cranberry Juice", "Cointreau", "Fresh Lime", "Orange Twist"],
+      price: "NPR 850",
+      image: cosmopolitanImage
+    },
+    {
+      name: "Piña Colada",
+      description: "Tropical paradise in a glass with smooth rum, creamy coconut, and sweet pineapple, blended to perfection",
+      ingredients: ["White Rum", "Coconut Cream", "Pineapple Juice", "Pineapple Garnish"],
+      price: "NPR 900",
+      image: pinaColadaImage
     },
   ];
 
