@@ -39,6 +39,23 @@ export default function Menu() {
       isVegetarian: true,
       isSpicy: true
     },
+    {
+      name: "Chicken Tandoori (Starter Portion)",
+      description: "Tender chicken marinated in tandoori spices and grilled to a smoky perfection",
+      price: "NPR 480",
+      isSpicy: true
+    },
+    {
+      name: "Crispy Chicken Nuggets",
+      description: "Golden, crunchy chicken bites seasoned with Himalayan herbs",
+      price: "NPR 350"
+    },
+    {
+      name: "Wings & Fries",
+      description: "Spicy wings paired with crispy fries and house fusion dip",
+      price: "NPR 520",
+      isSpicy: true
+    },
   ];
 
   const mains = [
@@ -75,6 +92,34 @@ export default function Menu() {
       name: "Grilled Trout Himalayan Style",
       description: "Fresh mountain trout marinated with lemon, herbs, and spices, grilled and served with steamed vegetables and lemon butter",
       price: "NPR 1,450"
+    },
+    {
+      name: "Biryani",
+      description: "Fragrant basmati rice cooked with slow-marinated chicken and saffron",
+      price: "NPR 850"
+    },
+    {
+      name: "Pizza Hawaii",
+      description: "Wood-fired pizza topped with pineapple, chicken ham, cheese, and herbs",
+      price: "NPR 980"
+    },
+    {
+      name: "Prawn Bhunna",
+      description: "Prawns simmered in a rich Himalayan-style masala with bold flavors",
+      price: "NPR 1,150",
+      isSpicy: true
+    },
+    {
+      name: "Kung Pao Chicken",
+      description: "Stir-fried chicken with peanuts, chili, and a sweet-spicy glaze",
+      price: "NPR 890",
+      isSpicy: true
+    },
+    {
+      name: "Chicken Tandoori (Main Portion)",
+      description: "Full-portion tandoori chicken marinated overnight for deep flavor",
+      price: "NPR 850",
+      isSpicy: true
     },
   ];
 
@@ -127,6 +172,21 @@ export default function Menu() {
       description: "Refreshing yogurt drink sweetened with honey and a touch of cardamom",
       price: "NPR 300",
       isVegetarian: true
+    },
+    {
+      name: "Baby Pizza",
+      description: "Mini cheese pizza with soft crust and kid-friendly toppings",
+      price: "NPR 380"
+    },
+    {
+      name: "Nuggets (Kid Portion)",
+      description: "Small, mild-seasoned nuggets perfect for kids",
+      price: "NPR 250"
+    },
+    {
+      name: "Fries",
+      description: "Lightly salted golden fries ideal for little diners",
+      price: "NPR 180"
     },
   ];
 
