@@ -135,7 +135,7 @@ export default function Home() {
             Reserve your table today and embark on a culinary journey through the Himalayas
           </p>
           <Link href="/reservations">
-            <Button size="lg" variant="outline" className="text-base px-8 border-secondary-foreground/20 hover:bg-secondary-foreground/10" data-testid="button-reserve-cta">
+            <Button size="lg" className="text-base px-8 bg-green-600 hover:bg-green-700 text-white border-green-600" data-testid="button-reserve-cta">
               Make a Reservation
             </Button>
           </Link>
