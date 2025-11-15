@@ -31,6 +31,9 @@ import miniMomosImage from '@assets/generated_images/Mini_chicken_momos_f403ef82
 import naanPizzaImage from '@assets/generated_images/Butter_naan_pizza_784b5fc0.png';
 import mildCurryImage from '@assets/generated_images/Mild_chicken_curry_rice_84def02c.png';
 import lassiImage from '@assets/generated_images/Sweet_lassi_drink_0cd463a6.png';
+import jujuDhauImage from '@assets/generated_images/Juju_Dhau_cheesecake_fusion_30f5b869.png';
+import chocolateLavaImage from '@assets/generated_images/Chocolate_lava_cake_d62a45d3.png';
+import selRotiImage from '@assets/generated_images/Sel_Roti_ice_cream_4e64af42.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -174,19 +177,22 @@ export default function Menu() {
       name: "Juju Dhau Cheesecake",
       description: "Fusion dessert combining traditional Nepali yogurt with New York-style cheesecake, berry compote, and graham crust",
       price: "NPR 650",
-      isVegetarian: true
+      isVegetarian: true,
+      image: jujuDhauImage
     },
     {
       name: "Himalayan Chocolate Lava",
       description: "Warm chocolate cake with molten center, served with vanilla ice cream and dark chocolate sauce",
       price: "NPR 600",
-      isVegetarian: true
+      isVegetarian: true,
+      image: chocolateLavaImage
     },
     {
       name: "Sel Roti Ice Cream",
       description: "Traditional rice flour donuts served warm with house-made cardamom ice cream and honey drizzle",
       price: "NPR 500",
-      isVegetarian: true
+      isVegetarian: true,
+      image: selRotiImage
     },
   ];
 
