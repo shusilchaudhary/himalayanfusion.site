@@ -3,7 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
-import logoImage from '@assets/ChatGPT Image Nov 10, 2025, 04_35_45 AM_1763191084279.png';
+import logoImage from '@assets/ChatGPT Image Nov 15, 2025, 01_47_41 PM_1763193782583.png';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -25,14 +25,12 @@ export default function Navbar() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24 sm:h-28 md:h-36 lg:h-44 gap-2 sm:gap-4">
           <Link href="/" data-testid="link-home">
-            <div className="bg-[#F6F1E7] p-2 rounded-md">
-              <img 
-                src={logoImage} 
-                alt="The Himalayan Fusion - Restro & Banquet" 
-                className="h-20 sm:h-24 md:h-32 lg:h-40 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
-                data-testid="link-logo"
-              />
-            </div>
+            <img 
+              src={logoImage} 
+              alt="The Himalayan Fusion - Restro & Banquet" 
+              className="h-20 sm:h-24 md:h-32 lg:h-40 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
+              data-testid="link-logo"
+            />
           </Link>
 
           <div className="hidden xl:flex items-center gap-1 flex-wrap">
