@@ -1,14 +1,25 @@
+import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Star } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface TestimonialProps {
   quote: string;
   author: string;
   role?: string;
   rating: number;
+  expandable?: boolean;
+  maxLength?: number;
 }
 
-export default function Testimonial({ quote, author, role, rating }: TestimonialProps) {
+export default function Testimonial({ quote, author, role, rating, expandable = false, maxLength = 150 }: TestimonialProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  
+  const shouldTruncate = expandable && quote.length > maxLength;
+  const displayQuote = shouldTruncate && !isExpanded 
+    ? quote.substring(0, maxLength) + '...' 
+    : quote;
+
   return (
     <Card className="hover-elevate h-full">
       <CardContent className="p-6 sm:p-8 flex flex-col">
@@ -23,9 +34,19 @@ export default function Testimonial({ quote, author, role, rating }: Testimonial
           ))}
         </div>
         
-        <blockquote className="text-sm sm:text-base text-foreground mb-4 sm:mb-6 leading-relaxed italic flex-1">
-          "{quote}"
+        <blockquote className="text-sm sm:text-base text-foreground mb-3 sm:mb-4 leading-relaxed italic flex-1">
+          "{displayQuote}"
         </blockquote>
+        
+        {shouldTruncate && (
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-xs sm:text-sm text-primary hover:underline mb-3 sm:mb-4 text-left font-medium"
+            data-testid="button-see-more"
+          >
+            {isExpanded ? 'See Less' : 'See More'}
+          </button>
+        )}
         
         <div>
           <p className="font-semibold text-sm sm:text-base text-foreground" data-testid={`text-testimonial-author-${author.toLowerCase().replace(/\s+/g, '-')}`}>{author}</p>

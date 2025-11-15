@@ -114,6 +114,8 @@ export default function Home() {
               author="Dikshya Shrestha"
               role="Local Food Blogger"
               rating={5}
+              expandable={true}
+              maxLength={200}
             />
           </div>
         </div>
