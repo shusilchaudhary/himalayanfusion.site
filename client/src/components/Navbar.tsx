@@ -21,16 +21,18 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#1a1a1a] border-b border-border shadow-lg">
+    <nav className="sticky top-0 z-50 bg-[#F6F1E7] border-b border-border shadow-lg">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 sm:h-24 md:h-28 lg:h-32 gap-2 sm:gap-4">
           <Link href="/" data-testid="link-home">
-            <img 
-              src={logoImage} 
-              alt="The Himalayan Fusion - Restro & Banquet" 
-              className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
-              data-testid="link-logo"
-            />
+            <div className="bg-[#F6F1E7] p-2 rounded-md">
+              <img 
+                src={logoImage} 
+                alt="The Himalayan Fusion - Restro & Banquet" 
+                className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain cursor-pointer transition-transform hover:scale-105" 
+                data-testid="link-logo"
+              />
+            </div>
           </Link>
 
           <div className="hidden xl:flex items-center gap-1 flex-wrap">
@@ -40,7 +42,6 @@ export default function Navbar() {
                   variant={location === link.href ? 'default' : 'ghost'}
                   size="sm"
                   data-testid={`link-${link.label.toLowerCase()}`}
-                  className={location === link.href ? '' : 'text-white hover:text-primary'}
                 >
                   {link.label}
                 </Button>
