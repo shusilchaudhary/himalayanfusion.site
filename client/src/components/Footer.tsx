@@ -34,7 +34,6 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { href: '/menu', label: 'Menu' },
-                { href: '/bar', label: 'Bar' },
                 { href: '/events', label: 'Events' },
                 { href: '/gallery', label: 'Gallery' },
                 { href: '/careers', label: 'Careers' },

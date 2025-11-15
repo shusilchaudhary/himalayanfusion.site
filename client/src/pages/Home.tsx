@@ -17,7 +17,7 @@ export default function Home() {
       <Hero
         image={heroImage}
         title="Experience Himalayan Fusion"
-        subtitle="Restaurant • Bar • Lounge"
+        subtitle="Restaurant • Banquet"
         description="Where traditional Himalayan flavors meet modern culinary artistry in the heart of Kathmandu"
         ctaText="Make a Reservation"
         ctaLink="/reservations"
