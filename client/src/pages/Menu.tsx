@@ -1,0 +1,193 @@
+import { useState } from 'react';
+import Hero from '@/components/Hero';
+import MenuItem from '@/components/MenuItem';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+
+import menuImage from '@assets/generated_images/Signature_dish_plating_58749fb9.png';
+import appetizerImage from '@assets/generated_images/Appetizer_platter_menu_56413eea.png';
+import dessertImage from '@assets/generated_images/Fusion_dessert_presentation_d266e284.png';
+
+export default function Menu() {
+  const [activeTab, setActiveTab] = useState('starters');
+
+  const starters = [
+    {
+      name: "Himalayan Momo Platter",
+      description: "Handcrafted dumplings filled with spiced chicken, served with three signature chutneys: tomato-sesame, cilantro-mint, and fiery chili oil",
+      price: "NPR 850",
+      isSpicy: true,
+      image: appetizerImage
+    },
+    {
+      name: "Crispy Vegetable Pakora",
+      description: "Golden-fried fritters of seasonal vegetables in chickpea batter, served with tamarind and mint chutneys",
+      price: "NPR 550",
+      isVegetarian: true
+    },
+    {
+      name: "Sherpa Soup",
+      description: "Hearty traditional soup with hand-pulled noodles, vegetables, and your choice of chicken or tofu in aromatic broth",
+      price: "NPR 650",
+      isVegetarian: false
+    },
+    {
+      name: "Spiced Paneer Tikka",
+      description: "Cottage cheese marinated in yogurt and spices, grilled to perfection with bell peppers and onions",
+      price: "NPR 750",
+      isVegetarian: true,
+      isSpicy: true
+    },
+  ];
+
+  const mains = [
+    {
+      name: "Everest Tandoori",
+      description: "Succulent lamb marinated in yogurt and Himalayan spices, slow-cooked in our traditional clay oven, served with mint raita and naan",
+      price: "NPR 1,650",
+      image: menuImage,
+      isSpicy: true
+    },
+    {
+      name: "Dal Bhat Power",
+      description: "Traditional Nepali staple: lentil soup, steamed rice, seasonal vegetables, pickle, and your choice of chicken or fish curry",
+      price: "NPR 950"
+    },
+    {
+      name: "Fusion Yak Burger",
+      description: "Premium yak meat patty with caramelized onions, aged cheddar, and chili aioli on artisan bun, served with herb fries",
+      price: "NPR 1,250",
+      isSpicy: true
+    },
+    {
+      name: "Vegetable Thakali Thali",
+      description: "Complete vegetarian feast with rice, dal, mixed vegetables, pickles, papad, and dessert—a celebration of Thakali cuisine",
+      price: "NPR 850",
+      isVegetarian: true
+    },
+    {
+      name: "Butter Chicken Masala",
+      description: "Tender chicken simmered in rich tomato-cream sauce with aromatic spices, served with garlic naan and fragrant basmati",
+      price: "NPR 1,150"
+    },
+    {
+      name: "Grilled Trout Himalayan Style",
+      description: "Fresh mountain trout marinated with lemon, herbs, and spices, grilled and served with steamed vegetables and lemon butter",
+      price: "NPR 1,450"
+    },
+  ];
+
+  const desserts = [
+    {
+      name: "Saffron Kheer",
+      description: "Creamy rice pudding infused with cardamom and saffron, topped with pistachios, almonds, and edible gold leaf",
+      price: "NPR 550",
+      isVegetarian: true,
+      image: dessertImage
+    },
+    {
+      name: "Juju Dhau Cheesecake",
+      description: "Fusion dessert combining traditional Nepali yogurt with New York-style cheesecake, berry compote, and graham crust",
+      price: "NPR 650",
+      isVegetarian: true
+    },
+    {
+      name: "Himalayan Chocolate Lava",
+      description: "Warm chocolate cake with molten center, served with vanilla ice cream and dark chocolate sauce",
+      price: "NPR 600",
+      isVegetarian: true
+    },
+    {
+      name: "Sel Roti Ice Cream",
+      description: "Traditional rice flour donuts served warm with house-made cardamom ice cream and honey drizzle",
+      price: "NPR 500",
+      isVegetarian: true
+    },
+  ];
+
+  const kids = [
+    {
+      name: "Mini Chicken Momos",
+      description: "Kid-sized portions of our famous chicken dumplings with mild tomato chutney",
+      price: "NPR 450"
+    },
+    {
+      name: "Butter Naan Pizza",
+      description: "Crispy naan bread topped with tomato sauce, mozzarella, and your choice of vegetables or chicken",
+      price: "NPR 550"
+    },
+    {
+      name: "Mild Chicken Curry & Rice",
+      description: "Tender chicken in a creamy, non-spicy tomato sauce served with steamed rice",
+      price: "NPR 650"
+    },
+    {
+      name: "Sweet Lassi",
+      description: "Refreshing yogurt drink sweetened with honey and a touch of cardamom",
+      price: "NPR 300",
+      isVegetarian: true
+    },
+  ];
+
+  const menuSections = [
+    { id: 'starters', label: 'Starters', items: starters },
+    { id: 'mains', label: 'Main Courses', items: mains },
+    { id: 'desserts', label: 'Desserts', items: desserts },
+    { id: 'kids', label: 'Kids Menu', items: kids },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Hero
+        image={menuImage}
+        title="Our Menu"
+        subtitle="Culinary Excellence"
+        description="A fusion of traditional Himalayan flavors and contemporary culinary artistry"
+        height="h-[50vh]"
+      />
+
+      <section className="py-16 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 mb-12" data-testid="menu-tabs">
+              {menuSections.map((section) => (
+                <TabsTrigger 
+                  key={section.id} 
+                  value={section.id}
+                  data-testid={`tab-${section.id}`}
+                >
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+
+            {menuSections.map((section) => (
+              <TabsContent key={section.id} value={section.id} className="mt-0">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {section.items.map((item: any, index) => (
+                    <MenuItem
+                      key={index}
+                      name={item.name}
+                      description={item.description}
+                      price={item.price}
+                      category={section.label}
+                      isVegetarian={item.isVegetarian}
+                      isSpicy={item.isSpicy}
+                      image={item.image}
+                    />
+                  ))}
+                </div>
+              </TabsContent>
+            ))}
+          </Tabs>
+
+          <div className="mt-12 p-6 bg-card rounded-lg border border-border">
+            <p className="text-sm text-muted-foreground text-center">
+              <strong>Dietary Information:</strong> Please inform your server of any allergies or dietary restrictions. 
+              All prices are in Nepali Rupees and subject to applicable taxes.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

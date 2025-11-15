@@ -1,0 +1,141 @@
+import { Link } from 'wouter';
+import Hero from '@/components/Hero';
+import InfoSection from '@/components/InfoSection';
+import MenuItem from '@/components/MenuItem';
+import Testimonial from '@/components/Testimonial';
+import { Button } from '@/components/ui/button';
+import { Utensils, Music, Calendar, ChefHat, Wine, Sparkles } from 'lucide-react';
+
+import heroImage from '@assets/generated_images/Restaurant_interior_hero_image_a6f83936.png';
+import dishImage from '@assets/generated_images/Signature_dish_plating_58749fb9.png';
+import appetizerImage from '@assets/generated_images/Appetizer_platter_menu_56413eea.png';
+import dessertImage from '@assets/generated_images/Fusion_dessert_presentation_d266e284.png';
+
+export default function Home() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Hero
+        image={heroImage}
+        title="Experience Himalayan Fusion"
+        subtitle="Restaurant • Bar • Lounge"
+        description="Where traditional Himalayan flavors meet modern culinary artistry in the heart of Kathmandu"
+        ctaText="Make a Reservation"
+        ctaLink="/reservations"
+        height="h-[85vh]"
+      />
+
+      <section className="py-16 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <InfoSection
+              icon={ChefHat}
+              title="Authentic Cuisine"
+              description="Traditional Himalayan recipes passed down through generations, prepared with the finest local ingredients and modern techniques."
+            />
+            <InfoSection
+              icon={Music}
+              title="Live Entertainment"
+              description="Enjoy live music performances every weekend featuring traditional and contemporary Nepali artists in our elegant lounge."
+            />
+            <InfoSection
+              icon={Wine}
+              title="Craft Cocktails"
+              description="Signature drinks crafted with premium spirits, exotic spices, and Himalayan-inspired ingredients by our expert mixologists."
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-card">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="text-center mb-12">
+            <p className="text-primary text-sm font-medium mb-3 tracking-wide uppercase">Culinary Excellence</p>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
+              Signature Dishes
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Discover our chef's carefully curated selection of traditional and fusion delicacies
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <MenuItem
+              name="Himalayan Momo Platter"
+              description="Handcrafted dumplings filled with spiced chicken, served with three signature chutneys: tomato-sesame, cilantro-mint, and fiery chili oil"
+              price="NPR 850"
+              category="Appetizer"
+              isSpicy={true}
+              image={appetizerImage}
+            />
+            <MenuItem
+              name="Everest Tandoori"
+              description="Succulent lamb marinated in yogurt and Himalayan spices, slow-cooked in our traditional clay oven, served with mint raita and naan"
+              price="NPR 1,650"
+              category="Main Course"
+              image={dishImage}
+            />
+            <MenuItem
+              name="Saffron Kheer"
+              description="Creamy rice pudding infused with cardamom and saffron, topped with pistachios, almonds, and edible gold leaf"
+              price="NPR 550"
+              category="Dessert"
+              isVegetarian={true}
+              image={dessertImage}
+            />
+          </div>
+
+          <div className="text-center">
+            <Link href="/menu">
+              <Button size="lg" data-testid="button-view-menu">
+                View Full Menu
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="text-center mb-12">
+            <p className="text-primary text-sm font-medium mb-3 tracking-wide uppercase">What Our Guests Say</p>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
+              Testimonials
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Testimonial
+              quote="The fusion of traditional Himalayan spices with modern techniques creates an unforgettable dining experience. Every dish tells a story, and the ambiance is simply enchanting!"
+              author="Sarah Anderson"
+              role="Food Critic, Kathmandu Post"
+              rating={5}
+            />
+            <Testimonial
+              quote="Best momos in Kathmandu, hands down! The cocktails are innovative and delicious. Perfect spot for both casual dinners and special celebrations."
+              author="Priya Sharma"
+              role="Local Food Blogger"
+              rating={5}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-32 bg-secondary text-secondary-foreground">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
+          <Sparkles className="h-12 w-12 mx-auto mb-6 text-secondary-foreground" />
+          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6">
+            Ready for an Unforgettable Experience?
+          </h2>
+          <p className="text-lg mb-8 text-secondary-foreground/90">
+            Reserve your table today and embark on a culinary journey through the Himalayas
+          </p>
+          <Link href="/reservations">
+            <Button size="lg" variant="outline" className="text-base px-8 border-secondary-foreground/20 hover:bg-secondary-foreground/10" data-testid="button-reserve-cta">
+              Make a Reservation
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
