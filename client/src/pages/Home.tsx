@@ -110,7 +110,7 @@ export default function Home() {
               rating={5}
             />
             <Testimonial
-              quote="Best momos in Kathmandu, hands down! The cocktails are innovative and delicious. Perfect spot for both casual dinners and special celebrations."
+              quote="It is a nice place to hangout. It is located in 3rd floor so you can get a good view of the outside location. Food here is quiet amazing. The food quantity is of good portion. I had ordered pasta and the taste was nice sausy with a kick of spice and lots of chicken. The drinks here is amazing too. I had drank peach ice tea ani iced mocha.. thoes both were good and price also reasonable. Overall good food and place. Yes i do recommend this place for gatherings, group of friends, dates, or even going there single."
               author="Dikshya Shrestha"
               role="Local Food Blogger"
               rating={5}
