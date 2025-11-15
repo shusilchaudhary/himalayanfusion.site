@@ -11,6 +11,7 @@ import dishImage from '@assets/generated_images/Signature_dish_plating_58749fb9.
 import appetizerImage from '@assets/generated_images/Appetizer_platter_menu_56413eea.png';
 import dessertImage from '@assets/generated_images/Fusion_dessert_presentation_d266e284.png';
 import bikashProfile from '@assets/bikash gurung_1763231891184.png';
+import dikshyaProfile from '@assets/dikshya_shrestha_1763232063370.png';
 
 export default function Home() {
   return (
@@ -118,6 +119,7 @@ export default function Home() {
               rating={5}
               expandable={true}
               maxLength={200}
+              image={dikshyaProfile}
             />
           </div>
         </div>
