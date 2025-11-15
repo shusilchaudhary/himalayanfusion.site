@@ -36,7 +36,7 @@ const sampleJobs: Job[] = [
     location: 'Samakhusi, Kathmandu',
     jobType: 'Full-time',
     description: "We're seeking an experienced Head Chef with expertise in Himalayan and fusion cuisine. Lead our culinary team in creating innovative dishes that blend traditional flavors with modern techniques. Must have 8+ years of culinary experience, strong leadership skills, and passion for excellence.",
-    salary: 'NPR 80,000 - 120,000/month',
+    salary: 'NPR 45,000/month',
     postedDate: new Date('2025-01-10'),
     isOpen: true
   },
@@ -47,7 +47,7 @@ const sampleJobs: Job[] = [
     location: 'Samakhusi, Kathmandu',
     jobType: 'Full-time',
     description: 'Join our bar team and craft signature cocktails using premium spirits and Himalayan-inspired ingredients. Must have mixology experience, knowledge of spirits, and excellent customer service skills. Training provided for signature drinks.',
-    salary: 'NPR 35,000 - 50,000/month',
+    salary: 'NPR 56,000/month',
     postedDate: new Date('2025-01-15'),
     isOpen: true
   },
