@@ -8,6 +8,17 @@ import menuImage from '@assets/generated_images/Signature_dish_plating_58749fb9.
 import appetizerImage from '@assets/generated_images/Appetizer_platter_menu_56413eea.png';
 import dessertImage from '@assets/generated_images/Fusion_dessert_presentation_d266e284.png';
 import cocktailImage from '@assets/generated_images/Signature_cocktail_photography_6a47482c.png';
+import tandooriStarterImage from '@assets/generated_images/Tandoori_chicken_starter_portion_7b9c7410.png';
+import nuggetsImage from '@assets/generated_images/Crispy_chicken_nuggets_df6680a8.png';
+import wingsImage from '@assets/generated_images/Wings_and_fries_combo_b54f4d3b.png';
+import biryaniImage from '@assets/generated_images/Chicken_biryani_rice_dish_59b89784.png';
+import pizzaHawaiiImage from '@assets/generated_images/Hawaiian_pizza_with_pineapple_bea9ab5c.png';
+import prawnBhunnaImage from '@assets/generated_images/Prawn_bhunna_curry_1336e53e.png';
+import kungPaoImage from '@assets/generated_images/Kung_Pao_chicken_6fc029c2.png';
+import tandooriMainImage from '@assets/generated_images/Full_tandoori_chicken_main_ff735664.png';
+import babyPizzaImage from '@assets/generated_images/Baby_pizza_for_kids_a7e365b6.png';
+import kidsNuggetsImage from '@assets/generated_images/Kids_chicken_nuggets_f907e327.png';
+import friesImage from '@assets/generated_images/Golden_French_fries_4923de9a.png';
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState('starters');
@@ -43,18 +54,21 @@ export default function Menu() {
       name: "Chicken Tandoori (Starter Portion)",
       description: "Tender chicken marinated in tandoori spices and grilled to a smoky perfection",
       price: "NPR 480",
-      isSpicy: true
+      isSpicy: true,
+      image: tandooriStarterImage
     },
     {
       name: "Crispy Chicken Nuggets",
       description: "Golden, crunchy chicken bites seasoned with Himalayan herbs",
-      price: "NPR 350"
+      price: "NPR 350",
+      image: nuggetsImage
     },
     {
       name: "Wings & Fries",
       description: "Spicy wings paired with crispy fries and house fusion dip",
       price: "NPR 520",
-      isSpicy: true
+      isSpicy: true,
+      image: wingsImage
     },
   ];
 
@@ -96,30 +110,35 @@ export default function Menu() {
     {
       name: "Biryani",
       description: "Fragrant basmati rice cooked with slow-marinated chicken and saffron",
-      price: "NPR 850"
+      price: "NPR 850",
+      image: biryaniImage
     },
     {
       name: "Pizza Hawaii",
       description: "Wood-fired pizza topped with pineapple, chicken ham, cheese, and herbs",
-      price: "NPR 980"
+      price: "NPR 980",
+      image: pizzaHawaiiImage
     },
     {
       name: "Prawn Bhunna",
       description: "Prawns simmered in a rich Himalayan-style masala with bold flavors",
       price: "NPR 1,150",
-      isSpicy: true
+      isSpicy: true,
+      image: prawnBhunnaImage
     },
     {
       name: "Kung Pao Chicken",
       description: "Stir-fried chicken with peanuts, chili, and a sweet-spicy glaze",
       price: "NPR 890",
-      isSpicy: true
+      isSpicy: true,
+      image: kungPaoImage
     },
     {
       name: "Chicken Tandoori (Main Portion)",
       description: "Full-portion tandoori chicken marinated overnight for deep flavor",
       price: "NPR 850",
-      isSpicy: true
+      isSpicy: true,
+      image: tandooriMainImage
     },
   ];
 
@@ -176,17 +195,20 @@ export default function Menu() {
     {
       name: "Baby Pizza",
       description: "Mini cheese pizza with soft crust and kid-friendly toppings",
-      price: "NPR 380"
+      price: "NPR 380",
+      image: babyPizzaImage
     },
     {
       name: "Nuggets (Kid Portion)",
       description: "Small, mild-seasoned nuggets perfect for kids",
-      price: "NPR 250"
+      price: "NPR 250",
+      image: kidsNuggetsImage
     },
     {
       name: "Fries",
       description: "Lightly salted golden fries ideal for little diners",
-      price: "NPR 180"
+      price: "NPR 180",
+      image: friesImage
     },
   ];
 
