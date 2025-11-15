@@ -1,0 +1,293 @@
+Create a premium, SEO-first Next.js website for Himalayan Fusion – Restaurant • Bar • Lounge, a five-star Himalayan fusion restaurant located in Samakhusi, Kathmandu. The website must be production grade for Replit, optimized for search engines and performance, accessible, and visually luxurious with a Deep Ivory light theme. It must include a front-end-only CRUD Careers page (LocalStorage or IndexedDB) for managing job posts without backend integration, an admin unlock for CRUD controls, a full menu, reservations UI (client-side simulation), gallery, events, blog pages, contact, and structured data for local business and job postings. Follow all specifications below and generate the full Next.js project with all required files, pages, components, styles, data, and README documentation.
+
+1) Project goals & acceptance criteria
+
+SEO:
+Every page must include unique <title>, meta descriptions, canonical tags, Open Graph tags, Twitter card tags, and JSON-LD (LocalBusiness, Restaurant, JobPosting, Event where relevant). Include dynamic Open Graph images or templates. Generate sitemap.xml and robots.txt automatically.
+
+Performance:
+Target >90 Lighthouse performance and accessibility scores. Use:
+
+Next.js Image Optimization
+
+Code splitting
+
+Static rendering (SSG/ISR) where appropriate
+
+Minified bundles
+
+Preconnect fonts and preload hero assets
+
+Accessibility:
+Keyboard navigable, semantic HTML, aria-labels, proper heading structure, WCAG AA color contrast.
+
+Design:
+Light mode only, built with the Deen Ivory palette below (no dark theme). Smooth luxury aesthetic.
+
+Careers CRUD:
+Front-end-only CRUD using LocalStorage or IndexedDB:
+
+Visitors can view job listings
+
+Admin unlock mode (password stored only in sessionStorage)
+
+Admin can Create, Edit, Delete, Toggle Status
+
+JSON import/export for job data backups
+
+Jobs persist in browser
+
+Include apply modal (client-side only, no real backend)
+
+Replit-Ready:
+Must run perfectly on Replit with npm run dev, npm run build, npm start. Provide README instructions.
+
+Deliverables:
+A fully structured Next.js project with all pages, components, styles, placeholder images, sample content, CRUD logic, metadata, and README.
+
+2) Tech stack & libraries
+
+Next.js (App Router recommended)
+
+Tailwind CSS with theme tokens for Deep Ivory palette
+
+shadcn UI or Headless UI optional
+
+LocalStorage or IndexedDB for Careers CRUD
+
+React Hook Form + Zod for forms
+
+Zustand or React Context for state
+
+lucide-react or Heroicons
+
+JSON-LD for SEO
+
+Testing setup optional (Jest, RTL)
+
+Analytics placeholders (Google Analytics, Plausible)
+
+3) Visual Design System (use exactly these)
+
+Primary Background: Deep Ivory #F6F1E7
+Heading Text: Everest Slate #232A34
+Body Text: Himalayan Charcoal #5A5F63
+Luxury Accent: Royal Saffron Gold #D4A449
+Warm Accent: Copper Brown #8C5E3C
+Soft Neutral: Cloudy Mist Grey #E8E6E2
+Optional Highlight: Warm Terracotta #C57C56
+
+Typography:
+
+Headings: Playfair Display or Cinzel
+
+Body: Poppins or Inter
+
+Use font-display: swap
+
+UI Details:
+
+Corners: 12–16px
+
+Very soft shadows
+
+Subtle gold borders and accents
+
+Large hero banners with overlays
+
+Occasional glassmorphism cards (light translucency)
+
+4) Full site map & SEO requirements
+
+Pages required:
+
+/ — Home
+
+Hero, highlights, reservation CTA
+
+JSON-LD: Organization + Restaurant
+
+/about — Story, Mission, Vision, Team
+
+/menu — Starters, Mains, Desserts, Kids (30–40 items)
+
+/bar — Cocktails, Whiskey, Wine (10+ signature cocktails with origin stories)
+
+/reservations — Client-side form simulation + opening hours + private dining
+
+/gallery — next/image optimized photo grid
+
+/events — Live music & events + Event schema
+
+/careers — Careers listing + CRUD (Admin mode)
+
+JSON-LD JobPosting for 1–2 featured jobs
+
+/contact — Map embed (static), contact form simulation
+
+/blog + /blog/[slug]
+
+5 sample long-form posts (600–1200 words each)
+
+With SEO, OG, canonical
+
+/sitemap.xml
+
+/robots.txt
+
+/manifest.json (optional)
+
+5) Content generation requirements
+
+Generate rich, long-form, storytelling content, including:
+
+A 2–4 paragraph About Us story (origins, philosophy, interior vibe).
+
+30–40 full menu items with 2–3 line gourmet descriptions.
+
+10 signature cocktails with tasting notes + origin story.
+
+10 sample job postings (Chef, Waiter, Bartender, Cleaner, Manager, etc.) with salary, responsibilities, requirements, benefits.
+
+5 long blog posts (600–1200 words each).
+
+Unique alt text for all images.
+
+Tone must be premium, warm, Himalayan-inspired.
+
+6) Careers Page Frontend-Only CRUD Specification
+
+Public View:
+
+Search, filter (department, job type)
+
+Job card: title, description, location, posted date, job type
+
+Apply modal (client-side only, store in temporary LocalStorage)
+
+Admin View:
+Unlock using password modal → store only in sessionStorage.
+Admin features:
+
+Add Job
+
+Edit Job
+
+Delete Job
+
+Toggle Open/Closed
+
+Import Jobs JSON
+
+Export Jobs JSON
+
+Reset to sample jobs
+
+Role: All updates must persist in LocalStorage (or IndexedDB fallback).
+Show success/error toasts, confirmation dialogs, and “Admin Mode On” badge.
+
+SEO Behavior:
+
+Careers page should be SSG with sample jobs so Google can index content.
+
+Client-side CRUD overwrites SSG jobs after hydration.
+
+Document in README how real jobs can be rebuilt for indexing.
+
+JSON-LD:
+Generate JobPosting structured data for at least 1–2 SSG sample jobs.
+
+7) Routing, Rendering & SEO Strategy
+
+Home, About, Menu, Bar, Gallery, Events, Contact → SSG with ISR
+
+Blog → SSG posts + pagination + RSS feed
+
+Careers → SSG snapshot + client-side CRUD
+
+OpenGraph images for each page
+
+Canonical tags on all pages
+
+8) Accessibility & Localization
+
+Full semantic structure, alt text, aria-labels
+
+Keyboard focus visible, skip-to-content
+
+Provide optional plan for Nepali translation (hreflang tags)
+
+9) Performance Optimization Checklist
+
+next/image with WebP/AVIF
+
+Preload fonts
+
+Purge unused Tailwind CSS
+
+Lazy-load non-critical sections
+
+Code split admin features
+
+Use HTTP caching
+
+Include Replit optimization tips
+
+10) Replit Deployment Instructions (in README)
+
+Include in README:
+
+How to run: npm install, npm run dev, npm run build, npm start
+
+How to configure run command
+
+How to expose ports
+
+How to set environment variables
+
+How to map custom domains
+
+11) Additional Features
+
+A script that auto-generates sitemap.xml
+
+README instructions for:
+
+Editing content
+
+Using Careers CRUD
+
+Import/Export job data
+
+Migrating jobs to server-side JSON for SEO
+
+Placeholder photos and alt text descriptions
+
+A small social media content calendar
+
+12) Final Deliverables Checklist
+
+The generator must output:
+
+Full Next.js project
+
+Tailwind config + Deep Ivory theme tokens
+
+All pages completed with long-form content
+
+Components: Navbar, Footer, Cards, Forms, Modals, Buttons, Gallery, Events, Blog, Careers CRUD
+
+JSON-LD structured data
+
+Sitemap + robots.txt + manifest
+
+Public/sample images
+
+README.md with full instructions
+
+FINAL INSTRUCTION FOR GENERATOR
+
+Now generate the complete Next.js project exactly as specified above.
+Output all folders, components, pages, styles, SEO metadata, sitemap, robots.txt, JSON-LD, content, and README.
+Implement the Deep Ivory theme and full Careers CRUD using LocalStorage with Admin Mode.
+The project must run on Replit without modification.
