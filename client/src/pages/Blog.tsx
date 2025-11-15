@@ -69,16 +69,16 @@ export default function Blog() {
         title="Stories & Insights"
         subtitle="Our Blog"
         description="Culinary journeys, recipes, and the art of Himalayan fusion"
-        height="h-[50vh]"
+        height="min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[50vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 sm:gap-7 md:gap-8 mb-8 sm:mb-10 md:mb-12">
             <BlogPostCard {...blogPosts[0]} />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             {blogPosts.slice(1).map((post) => (
               <BlogPostCard key={post.slug} {...post} />
             ))}

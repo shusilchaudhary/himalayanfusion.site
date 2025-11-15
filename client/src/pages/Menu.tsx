@@ -142,11 +142,11 @@ export default function Menu() {
         title="Our Menu"
         subtitle="Culinary Excellence"
         description="A fusion of traditional Himalayan flavors and contemporary culinary artistry"
-        height="h-[50vh]"
+        height="min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[50vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 mb-12" data-testid="menu-tabs">
               {menuSections.map((section) => (
@@ -162,7 +162,7 @@ export default function Menu() {
 
             {menuSections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
                   {section.items.map((item: any, index) => (
                     <MenuItem
                       key={index}

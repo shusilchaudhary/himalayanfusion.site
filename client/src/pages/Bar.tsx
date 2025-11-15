@@ -80,11 +80,11 @@ export default function Bar() {
         title="Bar & Lounge"
         subtitle="Craft Cocktails"
         description="Premium spirits and innovative drinks inspired by the Himalayas"
-        height="h-[50vh]"
+        height="min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[50vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-3 mb-12" data-testid="bar-tabs">
               {sections.map((section) => (
@@ -101,7 +101,7 @@ export default function Bar() {
             {sections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
                 {section.type === 'cocktail' ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
                     {section.items.map((item: any, index) => (
                       <CocktailCard
                         key={index}
@@ -116,7 +116,7 @@ export default function Bar() {
                     ))}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
                     {section.items.map((item: any, index) => (
                       <div 
                         key={index}

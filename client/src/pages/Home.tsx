@@ -21,12 +21,11 @@ export default function Home() {
         description="Where traditional Himalayan flavors meet modern culinary artistry in the heart of Kathmandu"
         ctaText="Make a Reservation"
         ctaLink="/reservations"
-        height="h-[85vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             <InfoSection
               icon={ChefHat}
               title="Authentic Cuisine"
@@ -46,19 +45,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="text-center mb-12">
-            <p className="text-primary text-sm font-medium mb-3 tracking-wide uppercase">Culinary Excellence</p>
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-card">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <p className="text-primary text-xs sm:text-sm md:text-base font-medium mb-2 sm:mb-2.5 md:mb-3 tracking-wide uppercase">Culinary Excellence</p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-3 sm:mb-3.5 md:mb-4">
               Signature Dishes
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-sm sm:text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
               Discover our chef's carefully curated selection of traditional and fusion delicacies
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8 mb-8 sm:mb-10 md:mb-12">
             <MenuItem
               name="Himalayan Momo Platter"
               description="Handcrafted dumplings filled with spiced chicken, served with three signature chutneys: tomato-sesame, cilantro-mint, and fiery chili oil"
@@ -94,16 +93,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="text-center mb-12">
-            <p className="text-primary text-sm font-medium mb-3 tracking-wide uppercase">What Our Guests Say</p>
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <p className="text-primary text-xs sm:text-sm md:text-base font-medium mb-2 sm:mb-2.5 md:mb-3 tracking-wide uppercase">What Our Guests Say</p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground">
               Testimonials
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             <Testimonial
               quote="The fusion of traditional Himalayan spices with modern techniques creates an unforgettable dining experience. Every dish tells a story, and the ambiance is simply enchanting!"
               author="Sarah Anderson"
@@ -120,13 +119,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 md:py-32 bg-secondary text-secondary-foreground">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
-          <Sparkles className="h-12 w-12 mx-auto mb-6 text-secondary-foreground" />
-          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6">
+      <section className="py-16 sm:py-18 md:py-24 lg:py-32 bg-secondary text-secondary-foreground">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Sparkles className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 mx-auto mb-4 sm:mb-5 md:mb-6 text-secondary-foreground" />
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 sm:mb-5 md:mb-6">
             Ready for an Unforgettable Experience?
           </h2>
-          <p className="text-lg mb-8 text-secondary-foreground/90">
+          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-7 md:mb-8 text-secondary-foreground/90">
             Reserve your table today and embark on a culinary journey through the Himalayas
           </p>
           <Link href="/reservations">

@@ -13,32 +13,32 @@ export default function Contact() {
         title="Get in Touch"
         subtitle="Contact Us"
         description="We'd love to hear from you"
-        height="h-[40vh]"
+        height="min-h-[350px] sm:min-h-[400px] md:min-h-[500px] lg:min-h-[40vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             <div>
-              <h2 className="text-3xl font-serif font-bold text-foreground mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-4 sm:mb-5 md:mb-6">
                 Send Us a Message
               </h2>
-              <p className="text-muted-foreground mb-8">
+              <p className="text-sm md:text-base text-muted-foreground mb-6 sm:mb-7 md:mb-8">
                 Have a question, feedback, or special request? Fill out the form and our team will get back to you within 24 hours.
               </p>
               
               <ContactForm />
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="h-6 w-6 text-primary" />
+                <CardContent className="p-5 sm:p-6">
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-foreground mb-3">Visit Us</h3>
+                      <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2 sm:mb-3">Visit Us</h3>
                       <p className="text-muted-foreground mb-3" data-testid="text-visit-address">
                         Himalayan Fusion<br />
                         Samakhusi, Kathmandu 44600<br />
@@ -141,7 +141,7 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <div className="rounded-lg overflow-hidden h-64 bg-muted">
+              <div className="rounded-lg overflow-hidden h-48 sm:h-64 bg-muted">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.1!2d85.3!3d27.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDQyJzAwLjAiTiA4NcKwMTgnMDAuMCJF!5e0!3m2!1sen!2snp!4v1234567890"
                   width="100%"

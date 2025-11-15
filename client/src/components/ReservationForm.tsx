@@ -29,10 +29,10 @@ export default function ReservationForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <div>
-          <Label htmlFor="res-name">Full Name *</Label>
+          <Label htmlFor="res-name" className="text-sm sm:text-base">Full Name *</Label>
           <Input
             id="res-name"
             type="text"
@@ -40,12 +40,12 @@ export default function ReservationForm() {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             data-testid="input-reservation-name"
-            className="mt-2"
+            className="mt-1.5 sm:mt-2"
           />
         </div>
         
         <div>
-          <Label htmlFor="res-email">Email Address *</Label>
+          <Label htmlFor="res-email" className="text-sm sm:text-base">Email Address *</Label>
           <Input
             id="res-email"
             type="email"
@@ -53,14 +53,14 @@ export default function ReservationForm() {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             data-testid="input-reservation-email"
-            className="mt-2"
+            className="mt-1.5 sm:mt-2"
           />
         </div>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <div>
-          <Label htmlFor="res-phone">Phone Number *</Label>
+          <Label htmlFor="res-phone" className="text-sm sm:text-base">Phone Number *</Label>
           <Input
             id="res-phone"
             type="tel"
@@ -68,17 +68,17 @@ export default function ReservationForm() {
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             data-testid="input-reservation-phone"
-            className="mt-2"
+            className="mt-1.5 sm:mt-2"
           />
         </div>
         
         <div>
-          <Label htmlFor="res-guests">Number of Guests *</Label>
+          <Label htmlFor="res-guests" className="text-sm sm:text-base">Number of Guests *</Label>
           <Select
             value={formData.guests}
             onValueChange={(value) => setFormData({ ...formData, guests: value })}
           >
-            <SelectTrigger id="res-guests" className="mt-2" data-testid="select-guests">
+            <SelectTrigger id="res-guests" className="mt-1.5 sm:mt-2" data-testid="select-guests">
               <SelectValue placeholder="Select guests" />
             </SelectTrigger>
             <SelectContent>
@@ -94,9 +94,9 @@ export default function ReservationForm() {
         </div>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <div>
-          <Label htmlFor="res-date">Preferred Date *</Label>
+          <Label htmlFor="res-date" className="text-sm sm:text-base">Preferred Date *</Label>
           <Input
             id="res-date"
             type="date"
@@ -104,17 +104,17 @@ export default function ReservationForm() {
             value={formData.date}
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
             data-testid="input-reservation-date"
-            className="mt-2"
+            className="mt-1.5 sm:mt-2"
           />
         </div>
         
         <div>
-          <Label htmlFor="res-time">Preferred Time *</Label>
+          <Label htmlFor="res-time" className="text-sm sm:text-base">Preferred Time *</Label>
           <Select
             value={formData.time}
             onValueChange={(value) => setFormData({ ...formData, time: value })}
           >
-            <SelectTrigger id="res-time" className="mt-2" data-testid="select-time">
+            <SelectTrigger id="res-time" className="mt-1.5 sm:mt-2" data-testid="select-time">
               <SelectValue placeholder="Select time" />
             </SelectTrigger>
             <SelectContent>
@@ -132,7 +132,7 @@ export default function ReservationForm() {
       </div>
       
       <div>
-        <Label htmlFor="res-requests">Special Requests</Label>
+        <Label htmlFor="res-requests" className="text-sm sm:text-base">Special Requests</Label>
         <Textarea
           id="res-requests"
           rows={4}
@@ -140,11 +140,11 @@ export default function ReservationForm() {
           value={formData.specialRequests}
           onChange={(e) => setFormData({ ...formData, specialRequests: e.target.value })}
           data-testid="input-special-requests"
-          className="mt-2"
+          className="mt-1.5 sm:mt-2"
         />
       </div>
       
-      <Button type="submit" size="lg" className="w-full" data-testid="button-submit-reservation">
+      <Button type="submit" size="lg" className="w-full text-sm sm:text-base" data-testid="button-submit-reservation">
         Request Reservation
       </Button>
     </form>

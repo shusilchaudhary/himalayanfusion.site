@@ -203,11 +203,11 @@ export default function Careers() {
         title="Join Our Team"
         subtitle="Careers"
         description="Be part of a passionate team creating exceptional dining experiences"
-        height="h-[40vh]"
+        height="min-h-[350px] sm:min-h-[400px] md:min-h-[500px] lg:min-h-[40vh]"
       />
 
       {isAdmin && (
-        <div className="fixed top-24 right-4 z-40">
+        <div className="fixed top-20 sm:top-24 right-3 sm:right-4 z-40">
           <Badge className="px-4 py-2 text-sm" data-testid="badge-admin-mode">
             <Shield className="h-4 w-4 mr-2" />
             Admin Mode On
@@ -215,23 +215,23 @@ export default function Careers() {
         </div>
       )}
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-wrap gap-4 items-center justify-between mb-8">
-            <div className="flex-1 min-w-[300px]">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-stretch sm:items-center justify-between mb-6 sm:mb-8">
+            <div className="flex-1 w-full sm:min-w-[250px] lg:min-w-[300px]">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground" />
                 <Input
                   placeholder="Search job titles..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
+                  className="pl-9 sm:pl-10 text-sm sm:text-base"
                   data-testid="input-search-jobs"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
               <Select value={filterDept} onValueChange={setFilterDept}>
                 <SelectTrigger className="w-[150px]" data-testid="select-department">
                   <SelectValue placeholder="Department" />
@@ -289,7 +289,7 @@ export default function Careers() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             {filteredJobs.map(job => (
               <JobCard
                 key={job.id}
@@ -304,8 +304,8 @@ export default function Careers() {
           </div>
 
           {filteredJobs.length === 0 && (
-            <div className="text-center py-16">
-              <p className="text-muted-foreground">No job postings match your criteria.</p>
+            <div className="text-center py-12 sm:py-16">
+              <p className="text-sm sm:text-base text-muted-foreground">No job postings match your criteria.</p>
             </div>
           )}
         </div>

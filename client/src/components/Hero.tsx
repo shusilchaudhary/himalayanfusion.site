@@ -19,7 +19,7 @@ export default function Hero({
   description,
   ctaText,
   ctaLink,
-  height = 'h-[80vh]',
+  height = 'min-h-[500px] sm:min-h-[600px] md:min-h-[700px] lg:min-h-[80vh]',
   overlay = true,
 }: HeroProps) {
   return (
@@ -32,17 +32,17 @@ export default function Hero({
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
       )}
       
-      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-12 max-w-4xl">
+      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl py-12 sm:py-14 md:py-16">
         {subtitle && (
-          <p className="text-primary text-sm sm:text-base font-medium mb-4 tracking-wide uppercase" data-testid="text-hero-subtitle">
+          <p className="text-primary text-xs sm:text-sm md:text-base font-medium mb-3 sm:mb-4 tracking-wide uppercase" data-testid="text-hero-subtitle">
             {subtitle}
           </p>
         )}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6" data-testid="text-hero-title">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-bold text-white mb-4 sm:mb-6 leading-tight" data-testid="text-hero-title">
           {title}
         </h1>
         {description && (
-          <p className="text-lg sm:text-xl text-white/90 mb-8 max-w-2xl mx-auto" data-testid="text-hero-description">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed" data-testid="text-hero-description">
             {description}
           </p>
         )}
@@ -50,7 +50,7 @@ export default function Hero({
           <Link href={ctaLink}>
             <Button 
               size="lg" 
-              className="text-base px-8 backdrop-blur-md bg-primary/90 hover:bg-primary border border-primary-border"
+              className="text-sm sm:text-base px-6 sm:px-8 backdrop-blur-md bg-primary/90 hover:bg-primary border border-primary-border"
               data-testid="button-hero-cta"
             >
               {ctaText}

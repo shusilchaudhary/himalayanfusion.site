@@ -25,9 +25,9 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
       <div>
-        <Label htmlFor="name">Full Name *</Label>
+        <Label htmlFor="name" className="text-sm sm:text-base">Full Name *</Label>
         <Input
           id="name"
           type="text"
@@ -35,12 +35,12 @@ export default function ContactForm() {
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           data-testid="input-name"
-          className="mt-2"
+          className="mt-1.5 sm:mt-2"
         />
       </div>
       
       <div>
-        <Label htmlFor="email">Email Address *</Label>
+        <Label htmlFor="email" className="text-sm sm:text-base">Email Address *</Label>
         <Input
           id="email"
           type="email"
@@ -48,24 +48,24 @@ export default function ContactForm() {
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           data-testid="input-email"
-          className="mt-2"
+          className="mt-1.5 sm:mt-2"
         />
       </div>
       
       <div>
-        <Label htmlFor="phone">Phone Number</Label>
+        <Label htmlFor="phone" className="text-sm sm:text-base">Phone Number</Label>
         <Input
           id="phone"
           type="tel"
           value={formData.phone}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
           data-testid="input-phone"
-          className="mt-2"
+          className="mt-1.5 sm:mt-2"
         />
       </div>
       
       <div>
-        <Label htmlFor="message">Message *</Label>
+        <Label htmlFor="message" className="text-sm sm:text-base">Message *</Label>
         <Textarea
           id="message"
           required
@@ -73,11 +73,11 @@ export default function ContactForm() {
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           data-testid="input-message"
-          className="mt-2"
+          className="mt-1.5 sm:mt-2"
         />
       </div>
       
-      <Button type="submit" size="lg" className="w-full" data-testid="button-submit">
+      <Button type="submit" size="lg" className="w-full text-sm sm:text-base" data-testid="button-submit">
         Send Message
       </Button>
     </form>

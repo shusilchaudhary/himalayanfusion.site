@@ -66,21 +66,21 @@ export default function Events() {
         title="Events & Entertainment"
         subtitle="What's Happening"
         description="Live music, special celebrations, and culinary experiences"
-        height="h-[50vh]"
+        height="min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[50vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-3 sm:mb-3.5 md:mb-4">
               Upcoming Events
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-base text-muted-foreground max-w-2xl mx-auto px-4">
               From live performances to exclusive dining experiences, there's always something special happening at Himalayan Fusion
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             {upcomingEvents.map((event, index) => (
               <EventCard
                 key={index}
@@ -96,11 +96,11 @@ export default function Events() {
             ))}
           </div>
 
-          <div className="mt-16 p-8 bg-card rounded-lg border border-border text-center">
-            <h3 className="text-2xl font-serif font-semibold text-foreground mb-4">
+          <div className="mt-12 sm:mt-16 p-6 sm:p-8 bg-card rounded-lg border border-border text-center">
+            <h3 className="text-xl sm:text-2xl font-serif font-semibold text-foreground mb-3 sm:mb-4">
               Host Your Event With Us
             </h3>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 max-w-2xl mx-auto">
               Looking to host a private celebration, corporate event, or special occasion? 
               Our events team can help create a memorable experience tailored to your needs.
             </p>

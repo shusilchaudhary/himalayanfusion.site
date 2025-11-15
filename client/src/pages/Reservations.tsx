@@ -13,17 +13,17 @@ export default function Reservations() {
         title="Reserve Your Table"
         subtitle="Reservations"
         description="Experience exceptional dining in an elegant atmosphere"
-        height="h-[50vh]"
+        height="min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[50vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             <div>
-              <h2 className="text-3xl font-serif font-bold text-foreground mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-4 sm:mb-5 md:mb-6">
                 Make a Reservation
               </h2>
-              <p className="text-muted-foreground mb-8">
+              <p className="text-sm md:text-base text-muted-foreground mb-6 sm:mb-7 md:mb-8">
                 We recommend booking in advance, especially for weekend dinners and special occasions. 
                 Walk-ins are welcome subject to availability.
               </p>
@@ -31,15 +31,15 @@ export default function Reservations() {
               <ReservationForm />
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Clock className="h-6 w-6 text-primary" />
+                <CardContent className="p-5 sm:p-6">
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Clock className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-foreground mb-3">Opening Hours</h3>
+                      <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2 sm:mb-3">Opening Hours</h3>
                       <div className="space-y-2 text-sm text-muted-foreground">
                         <div className="flex justify-between">
                           <span className="font-medium text-foreground">Monday - Friday</span>

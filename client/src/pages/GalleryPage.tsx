@@ -51,12 +51,12 @@ export default function GalleryPage() {
         title="Gallery"
         subtitle="Visual Journey"
         description="Explore the ambiance, cuisine, and experiences at Himalayan Fusion"
-        height="h-[50vh]"
+        height="min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[50vh]"
       />
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+      <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 md:gap-3 mb-8 sm:mb-10 md:mb-12">
             {filters.map((filter) => (
               <Button
                 key={filter.id}
