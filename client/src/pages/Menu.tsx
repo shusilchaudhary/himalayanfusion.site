@@ -345,12 +345,13 @@ export default function Menu() {
       <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-12" data-testid="menu-tabs">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-8 sm:mb-10 md:mb-12 bg-card border border-border p-2" data-testid="menu-tabs">
               {menuSections.map((section) => (
                 <TabsTrigger 
                   key={section.id} 
                   value={section.id}
                   data-testid={`tab-${section.id}`}
+                  className="data-[state=active]:bg-[#F6F1E7] data-[state=active]:text-[#D4A449] data-[state=inactive]:text-[#232A34] text-sm sm:text-base md:text-lg font-medium transition-all"
                 >
                   {section.label}
                 </TabsTrigger>
@@ -359,44 +360,46 @@ export default function Menu() {
 
             {menuSections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
-                {section.type === 'drinks' ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
-                    {section.items.map((item: any, index) => (
-                      <CocktailCard
-                        key={index}
-                        name={item.name}
-                        description={item.description}
-                        ingredients={item.ingredients}
-                        price={item.price}
-                        story={item.story}
-                        isSignature={item.isSignature}
-                        image={item.image}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
-                    {section.items.map((item: any, index) => (
-                      <MenuItem
-                        key={index}
-                        name={item.name}
-                        description={item.description}
-                        price={item.price}
-                        category={section.label}
-                        isVegetarian={item.isVegetarian}
-                        isSpicy={item.isSpicy}
-                        image={item.image}
-                      />
-                    ))}
-                  </div>
-                )}
+                <div className="bg-card rounded-lg border border-border p-6 sm:p-8 md:p-10 lg:p-12 shadow-sm">
+                  {section.type === 'drinks' ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+                      {section.items.map((item: any, index) => (
+                        <CocktailCard
+                          key={index}
+                          name={item.name}
+                          description={item.description}
+                          ingredients={item.ingredients}
+                          price={item.price}
+                          story={item.story}
+                          isSignature={item.isSignature}
+                          image={item.image}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
+                      {section.items.map((item: any, index) => (
+                        <MenuItem
+                          key={index}
+                          name={item.name}
+                          description={item.description}
+                          price={item.price}
+                          category={section.label}
+                          isVegetarian={item.isVegetarian}
+                          isSpicy={item.isSpicy}
+                          image={item.image}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
               </TabsContent>
             ))}
           </Tabs>
 
-          <div className="mt-12 p-6 bg-card rounded-lg border border-border">
-            <p className="text-sm text-muted-foreground text-center">
-              <strong>Dietary Information:</strong> Please inform your server of any allergies or dietary restrictions. 
+          <div className="mt-8 sm:mt-10 md:mt-12 p-4 sm:p-5 md:p-6 bg-card rounded-lg border border-border">
+            <p className="text-xs sm:text-sm text-muted-foreground text-center leading-relaxed">
+              <strong className="text-foreground">Dietary Information:</strong> Please inform your server of any allergies or dietary restrictions. 
               All prices are in Nepali Rupees and subject to applicable taxes.
             </p>
           </div>
