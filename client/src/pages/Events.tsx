@@ -2,9 +2,19 @@ import Hero from '@/components/Hero';
 import EventCard from '@/components/EventCard';
 
 import eventImage from '@assets/generated_images/Live_music_event_cc92a8cf.png';
+import birthdayImage from '@assets/stock_images/young_woman_birthday_db937fe5.jpg';
 
 export default function Events() {
   const upcomingEvents = [
+    {
+      title: "Birthday Celebrations",
+      description: "Make your special day unforgettable! Celebrate your birthday with family and friends in our elegant banquet hall. Custom menus, decorations, and dedicated service to make your celebration perfect.",
+      date: new Date('2025-02-10'),
+      time: "Available All Day",
+      location: "Private Banquet Hall",
+      category: "Birthday Party",
+      image: birthdayImage
+    },
     {
       title: "Live Acoustic Night",
       description: "Join us for an intimate evening of traditional Nepali music blended with contemporary acoustic sounds. Featuring local artists and special performances that celebrate our cultural heritage.",
