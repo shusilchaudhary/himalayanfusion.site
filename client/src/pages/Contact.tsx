@@ -93,26 +93,16 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-foreground mb-3">Email Us</h3>
-                      <div className="space-y-2 text-muted-foreground">
-                        <p>
-                          <span className="font-medium text-foreground">General:</span>{' '}
-                          <a href="mailto:info@himalayanfusion.com" className="hover:text-primary" data-testid="link-email-info">
-                            info@himalayanfusion.com
-                          </a>
-                        </p>
-                        <p>
-                          <span className="font-medium text-foreground">Reservations:</span>{' '}
-                          <a href="mailto:reservations@himalayanfusion.com" className="hover:text-primary" data-testid="link-email-reservations">
-                            reservations@himalayanfusion.com
-                          </a>
-                        </p>
-                        <p>
-                          <span className="font-medium text-foreground">Events:</span>{' '}
-                          <a href="mailto:events@himalayanfusion.com" className="hover:text-primary" data-testid="link-email-events">
-                            events@himalayanfusion.com
-                          </a>
-                        </p>
-                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        For all inquiries including reservations, events, and general questions:
+                      </p>
+                      <a 
+                        href="mailto:info@himalayanfusion.com" 
+                        className="text-lg font-medium text-primary hover:underline" 
+                        data-testid="link-email-info"
+                      >
+                        info@himalayanfusion.com
+                      </a>
                     </div>
                   </div>
                 </CardContent>

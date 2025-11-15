@@ -123,7 +123,7 @@ export default function Events() {
               Our events team can help create a memorable experience tailored to your needs.
             </p>
             <a 
-              href="mailto:events@himalayanfusion.com" 
+              href="mailto:info@himalayanfusion.com" 
               className="inline-block px-8 py-3 bg-primary text-primary-foreground rounded-md font-medium hover-elevate active-elevate-2"
               data-testid="link-host-event"
             >
