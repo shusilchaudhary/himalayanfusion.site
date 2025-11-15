@@ -125,13 +125,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-18 md:py-24 lg:py-32 bg-secondary text-secondary-foreground">
+      <section className="py-16 sm:py-18 md:py-24 lg:py-32 bg-[#F5F0E0]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Sparkles className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 mx-auto mb-4 sm:mb-5 md:mb-6 text-secondary-foreground" />
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 sm:mb-5 md:mb-6">
+          <Sparkles className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 mx-auto mb-4 sm:mb-5 md:mb-6 text-primary" />
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 sm:mb-5 md:mb-6 text-foreground">
             Ready for an Unforgettable Experience?
           </h2>
-          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-7 md:mb-8 text-secondary-foreground/90">
+          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-7 md:mb-8 text-muted-foreground">
             Reserve your table today and embark on a culinary journey through the Himalayas
           </p>
           <Link href="/reservations">
