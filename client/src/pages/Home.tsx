@@ -105,13 +105,13 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
             <Testimonial
               quote="The fusion of traditional Himalayan spices with modern techniques creates an unforgettable dining experience. Every dish tells a story, and the ambiance is simply enchanting!"
-              author="Sarah Anderson"
+              author="Bikash Gurung"
               role="Food Critic, Kathmandu Post"
               rating={5}
             />
             <Testimonial
               quote="Best momos in Kathmandu, hands down! The cocktails are innovative and delicious. Perfect spot for both casual dinners and special celebrations."
-              author="Priya Sharma"
+              author="Dikshya Shrestha"
               role="Local Food Blogger"
               rating={5}
             />
