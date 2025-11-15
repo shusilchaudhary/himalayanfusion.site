@@ -352,13 +352,13 @@ export default function Menu() {
       <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-10 sm:mb-12 md:mb-16 lg:mb-20 bg-card border border-border p-2" data-testid="menu-tabs">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-10 sm:mb-12 md:mb-16 lg:mb-20 bg-card border border-border p-3 sm:p-4" data-testid="menu-tabs">
               {menuSections.map((section) => (
                 <TabsTrigger 
                   key={section.id} 
                   value={section.id}
                   data-testid={`tab-${section.id}`}
-                  className="data-[state=active]:bg-[#F6F1E7] data-[state=active]:text-[#D4A449] data-[state=inactive]:text-[#232A34] text-sm sm:text-base md:text-lg font-medium transition-all"
+                  className="data-[state=active]:bg-[#F6F1E7] data-[state=active]:text-[#D4A449] data-[state=inactive]:text-[#232A34] text-sm sm:text-base md:text-lg font-medium transition-all py-4 sm:py-5 md:py-6"
                 >
                   {section.label}
                 </TabsTrigger>
