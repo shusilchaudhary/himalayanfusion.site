@@ -21,7 +21,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#F6EED8] border-b border-border shadow-lg">
+    <nav className="sticky top-0 z-50 bg-[#E8DDB5] border-b border-border shadow-lg">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24 sm:h-28 md:h-36 lg:h-44 gap-2 sm:gap-4">
           <Link href="/" data-testid="link-home">
