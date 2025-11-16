@@ -352,7 +352,7 @@ export default function Menu() {
       <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3 mb-6 sm:mb-8 md:mb-10 bg-card border border-border p-3 sm:p-3 md:p-4 lg:p-5 min-h-[55px] sm:min-h-[60px] md:min-h-[70px] lg:min-h-[75px]" data-testid="menu-tabs-primary">
+            <TabsList className="grid w-full grid-cols-3 mb-3 sm:mb-4 md:mb-5 bg-card border border-border p-3 sm:p-3 md:p-4 lg:p-5 min-h-[55px] sm:min-h-[60px] md:min-h-[70px] lg:min-h-[75px]" data-testid="menu-tabs-primary">
               {menuSections.slice(0, 3).map((section) => (
                 <TabsTrigger 
                   key={section.id} 
