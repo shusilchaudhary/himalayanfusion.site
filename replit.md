@@ -19,11 +19,13 @@ Premium, SEO-optimized website for Himalayan Fusion Restaurant & Banquet in Sama
 ## Form Submissions (File-Based Storage)
 
 ### Overview
-Contact and reservation form submissions are saved to the server as JSON files.
+Contact, reservation, and job application submissions are saved to the server as JSON files.
 
 - **Storage Location**: `/submissions/` directory
 - **Contact Forms**: `contact_[timestamp].json`
 - **Reservation Forms**: `reservation_[timestamp].json`
+- **Job Applications**: `application_[timestamp].json`
+- **Resume Files**: `/submissions/resumes/resume_[timestamp].pdf|doc|docx`
 
 ### Form Endpoints
 
@@ -53,10 +55,26 @@ Saves reservation requests to file.
 
 **Saved to**: `/submissions/reservation_YYYY-MM-DDTHH-MM-SS-MSSZ.json`
 
+#### 3. Job Application Form (`/api/applications`)
+Saves job applications with resume file uploads.
+
+**Fields:**
+- name (required)
+- email (required)
+- phone (required)
+- jobTitle (required)
+- resume (required - PDF, DOC, or DOCX file, max 10MB)
+- coverLetter (optional)
+
+**Saved to**: 
+- Application data: `/submissions/application_YYYY-MM-DDTHH-MM-SS-MSSZ.json`
+- Resume file: `/submissions/resumes/resume_YYYY-MM-DDTHH-MM-SS-MSSZ.{pdf|doc|docx}`
+
 ### How to View Submissions
 1. Navigate to the `/submissions/` folder in the file tree
 2. Each JSON file contains one form submission with timestamp and all field data
-3. Submissions are organized chronologically by filename
+3. Resume files are stored in `/submissions/resumes/` subdirectory
+4. Submissions are organized chronologically by filename
 
 ### Note on Email Delivery
 Currently, form submissions are saved locally. To enable email notifications to `robotbylard@gmail.com`, domain verification in Resend is required, or you can set up Gmail SMTP.
@@ -85,8 +103,16 @@ Currently, form submissions are saved locally. To enable email notifications to 
 
 ## Career System
 - **Admin Password**: admin123
-- **Storage**: localStorage (STORAGE_KEY: 'himalayan_fusion_jobs')
-- **Job Listings**: Head Chef (NPR 45,000/month), Bartender (NPR 56,000/month)
+- **Job Listings Storage**: localStorage (STORAGE_KEY: 'himalayan_fusion_jobs')
+- **Job Applications**: Saved to server files with resume uploads
+- **Current Openings**: Head Chef (NPR 45,000/month), Bartender (NPR 56,000/month)
+
+### Job Application System
+- Users can apply directly through the website
+- Applications include: name, email, phone, resume (file), cover letter
+- Resume files accepted: PDF, DOC, DOCX (max 10MB)
+- All applications saved to `/submissions/` directory
+- Resume files stored in `/submissions/resumes/` subdirectory
 
 ## Social Media Links
 - **Facebook**: https://www.facebook.com/p/The-Himalayan-Fusion-Restro-100095686595086/
@@ -95,11 +121,12 @@ Currently, form submissions are saved locally. To enable email notifications to 
 
 ## Tech Stack
 - **Frontend**: React, TypeScript, Vite, TailwindCSS, Shadcn UI
-- **Backend**: Express, Node.js
+- **Backend**: Express, Node.js, Multer (file uploads)
 - **Email**: Resend API
 - **State Management**: TanStack Query, React Hook Form
 - **Routing**: Wouter
 - **Icons**: Lucide React, React Icons
+- **File Upload**: Multer middleware for resume uploads
 
 ## Environment Variables
 - `RESEND_API_KEY`: Resend email API key
