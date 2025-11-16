@@ -1,7 +1,6 @@
 import { Link } from 'wouter';
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { SiTripadvisor } from 'react-icons/si';
 
 export default function Footer() {
@@ -73,7 +72,7 @@ export default function Footer() {
 
           <div>
             <h4 className="font-semibold text-foreground mb-4">Opening Hours</h4>
-            <div className="space-y-3 mb-6">
+            <div className="space-y-3">
               <div className="flex items-start gap-3 text-sm">
                 <Clock className="h-5 w-5 text-primary flex-shrink-0" />
                 <div>
@@ -86,18 +85,6 @@ export default function Footer() {
                   <p className="text-foreground font-medium">Sat - Sun</p>
                   <p className="text-muted-foreground" data-testid="text-hours-weekend">10:00 AM - 12:00 AM</p>
                 </div>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Newsletter</label>
-              <div className="flex gap-2">
-                <Input 
-                  type="email" 
-                  placeholder="Your email" 
-                  className="text-sm"
-                  data-testid="input-newsletter"
-                />
-                <Button size="sm" data-testid="button-subscribe">Subscribe</Button>
               </div>
             </div>
           </div>
