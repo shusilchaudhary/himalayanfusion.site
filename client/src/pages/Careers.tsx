@@ -66,6 +66,14 @@ export default function Careers() {
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [adminPassword, setAdminPassword] = useState('');
   const [editingJob, setEditingJob] = useState<Partial<Job>>({});
+  const [isSubmittingApp, setIsSubmittingApp] = useState(false);
+  const [applicationForm, setApplicationForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    coverLetter: ''
+  });
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -334,41 +342,130 @@ export default function Careers() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={showApplyModal} onOpenChange={setShowApplyModal}>
+      <Dialog open={showApplyModal} onOpenChange={(open) => {
+        setShowApplyModal(open);
+        if (!open) {
+          setApplicationForm({ name: '', email: '', phone: '', coverLetter: '' });
+          setResumeFile(null);
+        }
+      }}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>Apply for {selectedJob?.title}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label>Full Name</Label>
-              <Input placeholder="Your name" data-testid="input-applicant-name" />
+              <Label>Full Name *</Label>
+              <Input 
+                placeholder="Your name" 
+                value={applicationForm.name}
+                onChange={(e) => setApplicationForm({ ...applicationForm, name: e.target.value })}
+                data-testid="input-applicant-name" 
+                required
+              />
             </div>
             <div>
-              <Label>Email</Label>
-              <Input type="email" placeholder="your.email@example.com" data-testid="input-applicant-email" />
+              <Label>Email *</Label>
+              <Input 
+                type="email" 
+                placeholder="your.email@example.com" 
+                value={applicationForm.email}
+                onChange={(e) => setApplicationForm({ ...applicationForm, email: e.target.value })}
+                data-testid="input-applicant-email"
+                required
+              />
             </div>
             <div>
-              <Label>Phone</Label>
-              <Input type="tel" placeholder="+977..." data-testid="input-applicant-phone" />
+              <Label>Phone *</Label>
+              <Input 
+                type="tel" 
+                placeholder="+977..." 
+                value={applicationForm.phone}
+                onChange={(e) => setApplicationForm({ ...applicationForm, phone: e.target.value })}
+                data-testid="input-applicant-phone"
+                required
+              />
             </div>
             <div>
-              <Label>Resume</Label>
-              <Input type="file" accept=".pdf,.doc,.docx" data-testid="input-resume" />
+              <Label>Resume * (PDF, DOC, or DOCX - Max 10MB)</Label>
+              <Input 
+                type="file" 
+                accept=".pdf,.doc,.docx" 
+                onChange={(e) => setResumeFile(e.target.files?.[0] || null)}
+                data-testid="input-resume"
+                required
+              />
+              {resumeFile && (
+                <p className="text-sm text-muted-foreground mt-1">
+                  Selected: {resumeFile.name}
+                </p>
+              )}
             </div>
             <div>
               <Label>Cover Letter</Label>
-              <Textarea rows={5} placeholder="Tell us why you're a great fit..." data-testid="input-cover-letter" />
+              <Textarea 
+                rows={5} 
+                placeholder="Tell us why you're a great fit..." 
+                value={applicationForm.coverLetter}
+                onChange={(e) => setApplicationForm({ ...applicationForm, coverLetter: e.target.value })}
+                data-testid="input-cover-letter"
+              />
             </div>
             <Button 
               className="w-full" 
-              onClick={() => {
-                setShowApplyModal(false);
-                toast({ title: 'Application submitted!', description: "We'll review your application and be in touch soon." });
+              onClick={async () => {
+                if (!applicationForm.name || !applicationForm.email || !applicationForm.phone || !resumeFile) {
+                  toast({ 
+                    title: 'Missing Required Fields', 
+                    description: 'Please fill in all required fields and upload your resume.',
+                    variant: 'destructive' 
+                  });
+                  return;
+                }
+
+                setIsSubmittingApp(true);
+                
+                try {
+                  const formData = new FormData();
+                  formData.append('name', applicationForm.name);
+                  formData.append('email', applicationForm.email);
+                  formData.append('phone', applicationForm.phone);
+                  formData.append('jobTitle', selectedJob?.title || '');
+                  formData.append('coverLetter', applicationForm.coverLetter);
+                  formData.append('resume', resumeFile);
+
+                  const response = await fetch('/api/applications', {
+                    method: 'POST',
+                    body: formData,
+                  });
+
+                  if (!response.ok) {
+                    throw new Error('Failed to submit application');
+                  }
+
+                  toast({ 
+                    title: 'Application Submitted!', 
+                    description: "We'll review your application and be in touch soon." 
+                  });
+                  
+                  setApplicationForm({ name: '', email: '', phone: '', coverLetter: '' });
+                  setResumeFile(null);
+                  setShowApplyModal(false);
+                } catch (error) {
+                  console.error('Failed to submit application:', error);
+                  toast({ 
+                    title: 'Submission Failed', 
+                    description: 'Please try again or contact us directly.',
+                    variant: 'destructive' 
+                  });
+                } finally {
+                  setIsSubmittingApp(false);
+                }
               }}
               data-testid="button-submit-application"
+              disabled={isSubmittingApp}
             >
-              Submit Application
+              {isSubmittingApp ? 'Submitting...' : 'Submit Application'}
             </Button>
           </div>
         </DialogContent>

@@ -3,11 +3,40 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
+import multer from 'multer';
 
 const OWNER_EMAIL = 'robotbylard@gmail.com';
 
+// Configure multer for resume uploads
+const resumeStorage = multer.diskStorage({
+  destination: async (req, file, cb) => {
+    const uploadDir = join(process.cwd(), 'submissions', 'resumes');
+    await mkdir(uploadDir, { recursive: true });
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const ext = file.originalname.split('.').pop();
+    cb(null, `resume_${timestamp}.${ext}`);
+  }
+});
+
+const upload = multer({ 
+  storage: resumeStorage,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = ['.pdf', '.doc', '.docx'];
+    const ext = '.' + file.originalname.split('.').pop()?.toLowerCase();
+    if (allowedTypes.includes(ext)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only PDF, DOC, and DOCX are allowed.'));
+    }
+  }
+});
+
 // Save form submissions to file
-async function saveSubmission(type: 'contact' | 'reservation', data: any) {
+async function saveSubmission(type: 'contact' | 'reservation' | 'application', data: any) {
   try {
     const submissionsDir = join(process.cwd(), 'submissions');
     await mkdir(submissionsDir, { recursive: true });
@@ -71,6 +100,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Reservation form error:", error);
       res.status(500).json({ error: "Failed to save reservation" });
+    }
+  });
+
+  // Job application submission with resume upload
+  app.post("/api/applications", upload.single('resume'), async (req, res) => {
+    try {
+      const { name, email, phone, jobTitle, coverLetter } = req.body;
+      const resumeFile = req.file;
+
+      if (!name || !email || !phone || !jobTitle) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+
+      if (!resumeFile) {
+        return res.status(400).json({ error: "Resume file is required" });
+      }
+
+      const applicationData = {
+        name,
+        email,
+        phone,
+        jobTitle,
+        coverLetter: coverLetter || '',
+        resumeFilename: resumeFile.filename,
+        resumePath: resumeFile.path,
+        resumeOriginalName: resumeFile.originalname
+      };
+
+      // Save application data to file
+      await saveSubmission('application', applicationData);
+
+      console.log(`✅ Job application from ${name} for ${jobTitle} position`);
+
+      res.json({ success: true, message: "Application submitted successfully" });
+    } catch (error) {
+      console.error("Job application error:", error);
+      res.status(500).json({ error: "Failed to submit application" });
     }
   });
 
