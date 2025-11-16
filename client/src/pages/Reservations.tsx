@@ -42,12 +42,8 @@ export default function Reservations() {
                       <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2 sm:mb-3">Opening Hours</h3>
                       <div className="space-y-2 text-sm text-muted-foreground">
                         <div className="flex justify-between">
-                          <span className="font-medium text-foreground">Monday - Friday</span>
-                          <span data-testid="hours-weekday">11:00 AM - 11:00 PM</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="font-medium text-foreground">Saturday - Sunday</span>
-                          <span data-testid="hours-weekend">10:00 AM - 12:00 AM</span>
+                          <span className="font-medium text-foreground">Every Day</span>
+                          <span data-testid="hours-daily">6:00 AM - 11:00 PM</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="font-medium text-foreground">Kitchen Closes</span>

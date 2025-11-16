@@ -76,14 +76,8 @@ export default function Footer() {
               <div className="flex items-start gap-3 text-sm">
                 <Clock className="h-5 w-5 text-primary flex-shrink-0" />
                 <div>
-                  <p className="text-foreground font-medium">Mon - Fri</p>
-                  <p className="text-muted-foreground" data-testid="text-hours-weekday">11:00 AM - 11:00 PM</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 text-sm ml-8">
-                <div>
-                  <p className="text-foreground font-medium">Sat - Sun</p>
-                  <p className="text-muted-foreground" data-testid="text-hours-weekend">10:00 AM - 12:00 AM</p>
+                  <p className="text-foreground font-medium">Every Day</p>
+                  <p className="text-muted-foreground" data-testid="text-hours-daily">6:00 AM - 11:00 PM</p>
                 </div>
               </div>
             </div>
