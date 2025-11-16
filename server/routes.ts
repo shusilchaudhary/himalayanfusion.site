@@ -3,8 +3,46 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const OWNER_EMAIL = 'shusilchy2024@gmail.com';
+
+async function getResendCredentials() {
+  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
+  const xReplitToken = process.env.REPL_IDENTITY 
+    ? 'repl ' + process.env.REPL_IDENTITY 
+    : process.env.WEB_REPL_RENEWAL 
+    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
+    : null;
+
+  if (!xReplitToken) {
+    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
+  }
+
+  const connectionSettings = await fetch(
+    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
+    {
+      headers: {
+        'Accept': 'application/json',
+        'X_REPLIT_TOKEN': xReplitToken
+      }
+    }
+  ).then(res => res.json()).then(data => data.items?.[0]);
+
+  if (!connectionSettings || (!connectionSettings.settings.api_key)) {
+    throw new Error('Resend not connected');
+  }
+  return {
+    apiKey: connectionSettings.settings.api_key, 
+    fromEmail: connectionSettings.settings.from_email
+  };
+}
+
+async function getResendClient() {
+  const { apiKey, fromEmail } = await getResendCredentials();
+  return {
+    client: new Resend(apiKey),
+    fromEmail: fromEmail || 'onboarding@resend.dev'
+  };
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission
@@ -16,8 +54,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields" });
       }
 
+      const { client: resend, fromEmail } = await getResendClient();
+
       const result = await resend.emails.send({
-        from: 'Himalayan Fusion Website <onboarding@resend.dev>',
+        from: `Himalayan Fusion Website <${fromEmail}>`,
         to: OWNER_EMAIL,
         subject: `Contact Form: ${subject || 'No Subject'}`,
         html: `
@@ -55,8 +95,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields" });
       }
 
+      const { client: resend, fromEmail } = await getResendClient();
+
       const result = await resend.emails.send({
-        from: 'Himalayan Fusion Website <onboarding@resend.dev>',
+        from: `Himalayan Fusion Website <${fromEmail}>`,
         to: OWNER_EMAIL,
         subject: `New Reservation: ${name} - ${date} at ${time}`,
         html: `
