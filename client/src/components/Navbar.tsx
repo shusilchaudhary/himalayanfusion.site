@@ -38,9 +38,9 @@ export default function Navbar() {
               <Link key={link.href} href={link.href}>
                 <Button
                   variant={location === link.href ? 'default' : 'ghost'}
-                  size={link.label === 'Menu' ? 'lg' : 'default'}
+                  size="default"
                   data-testid={`link-${link.label.toLowerCase()}`}
-                  className={link.label === 'Menu' ? 'text-2xl px-8 py-6' : 'text-base'}
+                  className="text-base"
                 >
                   {link.label}
                 </Button>
@@ -76,7 +76,7 @@ export default function Navbar() {
                   <Link key={link.href} href={link.href}>
                     <Button
                       variant={location === link.href ? 'default' : 'ghost'}
-                      className={link.label === 'Menu' ? 'w-full justify-start text-3xl py-8' : 'w-full justify-start text-lg'}
+                      className="w-full justify-start text-lg"
                       onClick={() => setIsOpen(false)}
                       data-testid={`mobile-link-${link.label.toLowerCase()}`}
                     >
