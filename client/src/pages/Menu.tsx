@@ -367,7 +367,7 @@ export default function Menu() {
 
             {menuSections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
-                <div className="bg-card rounded-lg border border-border p-8 sm:p-10 md:p-12 lg:p-16 shadow-sm">
+                <div className="bg-card rounded-lg border border-border p-8 sm:p-10 md:p-12 lg:p-16 shadow-sm min-h-[600px] sm:min-h-[700px] md:min-h-[800px] lg:min-h-[900px]">
                   {section.type === 'drinks' ? (
                     <>
                       <div className="mb-8 sm:mb-10 md:mb-12 rounded-lg overflow-hidden">
