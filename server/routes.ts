@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { Resend } from 'resend';
 
-const OWNER_EMAIL = 'shusilchy2024@gmail.com';
+const OWNER_EMAIL = 'robotbylard@gmail.com';
 
 async function getResendCredentials() {
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
