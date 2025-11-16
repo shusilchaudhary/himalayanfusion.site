@@ -67,7 +67,7 @@ export default function Navbar() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="xl:hidden">
               <Button variant="ghost" size="icon" data-testid="button-menu-toggle" className="h-auto w-auto p-2">
-                {isOpen ? <X className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px] md:h-24 md:w-24 lg:h-[108px] lg:w-[108px]" /> : <Menu className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px] md:h-24 md:w-24 lg:h-[108px] lg:w-[108px]" />}
+                {isOpen ? <X className="h-[144px] w-[144px] sm:h-[168px] sm:w-[168px] md:h-[192px] md:w-[192px] lg:h-[216px] lg:w-[216px]" /> : <Menu className="h-[144px] w-[144px] sm:h-[168px] sm:w-[168px] md:h-[192px] md:w-[192px] lg:h-[216px] lg:w-[216px]" />}
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px] sm:w-[350px]">
