@@ -1,0 +1,11 @@
+{
+  "type": "contact",
+  "timestamp": "2025-11-16T10:16:25.174Z",
+  "data": {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "+977-9876543210",
+    "subject": "Test Contact",
+    "message": "This is a test message to verify the form works"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "reservation",
+  "timestamp": "2025-11-16T10:18:30.976Z",
+  "data": {
+    "name": "Jane Smith",
+    "email": "jane@example.com",
+    "phone": "+977-9876543210",
+    "date": "2025-11-18",
+    "time": "19:00",
+    "guests": "4",
+    "specialRequests": "Window seat please"
+  }
+}

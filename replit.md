@@ -16,19 +16,19 @@ Premium, SEO-optimized website for Himalayan Fusion Restaurant & Banquet in Sama
 - **Address**: Samakhusi, Kathmandu 44600, Nepal
 - **Website Email**: info@himalayanfusion.com
 
-## Email Integration (Resend)
+## Form Submissions (File-Based Storage)
 
-### Setup
-The website uses **Resend** for email notifications from contact and reservation forms.
+### Overview
+Contact and reservation form submissions are saved to the server as JSON files.
 
-- **Service**: Resend (https://resend.com)
-- **API Key**: Stored in environment variable `RESEND_API_KEY`
-- **Owner Email**: All form submissions are sent to `shusilchy2024@gmail.com`
+- **Storage Location**: `/submissions/` directory
+- **Contact Forms**: `contact_[timestamp].json`
+- **Reservation Forms**: `reservation_[timestamp].json`
 
-### Email Endpoints
+### Form Endpoints
 
 #### 1. Contact Form (`/api/contact`)
-Sends contact inquiries to the owner.
+Saves contact inquiries to file.
 
 **Fields:**
 - name (required)
@@ -37,8 +37,10 @@ Sends contact inquiries to the owner.
 - subject (optional)
 - message (required)
 
+**Saved to**: `/submissions/contact_YYYY-MM-DDTHH-MM-SS-MSSZ.json`
+
 #### 2. Reservation Form (`/api/reservations`)
-Sends reservation requests to the owner.
+Saves reservation requests to file.
 
 **Fields:**
 - name (required)
@@ -49,12 +51,15 @@ Sends reservation requests to the owner.
 - guests (required)
 - specialRequests (optional)
 
-### Email Templates
-Both endpoints send formatted HTML emails with all form data to the owner's email address (shusilchy2024@gmail.com).
+**Saved to**: `/submissions/reservation_YYYY-MM-DDTHH-MM-SS-MSSZ.json`
 
-### Free Tier Limits
-- **3,000 emails/month** on Resend free tier
-- Sufficient for restaurant website contact/reservation forms
+### How to View Submissions
+1. Navigate to the `/submissions/` folder in the file tree
+2. Each JSON file contains one form submission with timestamp and all field data
+3. Submissions are organized chronologically by filename
+
+### Note on Email Delivery
+Currently, form submissions are saved locally. To enable email notifications to `robotbylard@gmail.com`, domain verification in Resend is required, or you can set up Gmail SMTP.
 
 ## Key Features
 - 11 fully responsive pages
