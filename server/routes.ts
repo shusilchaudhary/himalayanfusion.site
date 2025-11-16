@@ -16,7 +16,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields" });
       }
 
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: 'Himalayan Fusion Website <onboarding@resend.dev>',
         to: OWNER_EMAIL,
         subject: `Contact Form: ${subject || 'No Subject'}`,
@@ -32,7 +32,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `,
       });
 
-      res.json({ success: true, message: "Email sent successfully" });
+      console.log('Resend API response:', result);
+
+      if (result.error) {
+        console.error('Resend API error:', result.error);
+        throw new Error(result.error.message || 'Failed to send email via Resend');
+      }
+
+      res.json({ success: true, message: "Email sent successfully", emailId: result.data?.id });
     } catch (error) {
       console.error("Contact form error:", error);
       res.status(500).json({ error: "Failed to send email" });
@@ -48,7 +55,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields" });
       }
 
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: 'Himalayan Fusion Website <onboarding@resend.dev>',
         to: OWNER_EMAIL,
         subject: `New Reservation: ${name} - ${date} at ${time}`,
@@ -66,7 +73,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `,
       });
 
-      res.json({ success: true, message: "Reservation request sent successfully" });
+      console.log('Resend API response:', result);
+
+      if (result.error) {
+        console.error('Resend API error:', result.error);
+        throw new Error(result.error.message || 'Failed to send email via Resend');
+      }
+
+      res.json({ success: true, message: "Reservation request sent successfully", emailId: result.data?.id });
     } catch (error) {
       console.error("Reservation form error:", error);
       res.status(500).json({ error: "Failed to send reservation request" });
