@@ -352,7 +352,7 @@ export default function Menu() {
       <section className="py-12 sm:py-14 md:py-18 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-10 sm:mb-12 md:mb-16 lg:mb-20 bg-card border border-border p-2" data-testid="menu-tabs">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 mb-10 sm:mb-12 md:mb-16 lg:mb-20 bg-card border border-border p-4 sm:p-5 md:p-6 lg:p-7 min-h-[80px] sm:min-h-[90px] md:min-h-[100px] lg:min-h-[110px]" data-testid="menu-tabs">
               {menuSections.map((section) => (
                 <TabsTrigger 
                   key={section.id} 
@@ -367,7 +367,7 @@ export default function Menu() {
 
             {menuSections.map((section) => (
               <TabsContent key={section.id} value={section.id} className="mt-0">
-                <div className="bg-card rounded-lg border border-border p-8 sm:p-10 md:p-12 lg:p-16 shadow-sm min-h-[600px] sm:min-h-[700px] md:min-h-[800px] lg:min-h-[900px]">
+                <div className="bg-card rounded-lg border border-border p-8 sm:p-10 md:p-12 lg:p-16 shadow-sm">
                   {section.type === 'drinks' ? (
                     <>
                       <div className="mb-8 sm:mb-10 md:mb-12 rounded-lg overflow-hidden">
