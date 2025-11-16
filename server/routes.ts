@@ -1,13 +1,77 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { Resend } from 'resend';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+const OWNER_EMAIL = 'shusilchy2024@gmail.com';
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // Contact form submission
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { name, email, subject, message } = req.body;
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+      if (!name || !email || !message) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+
+      await resend.emails.send({
+        from: 'Himalayan Fusion Website <onboarding@resend.dev>',
+        to: OWNER_EMAIL,
+        subject: `Contact Form: ${subject || 'No Subject'}`,
+        html: `
+          <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Subject:</strong> ${subject || 'N/A'}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message.replace(/\n/g, '<br>')}</p>
+          <hr>
+          <p style="color: #666; font-size: 12px;">Sent from Himalayan Fusion Restaurant website</p>
+        `,
+      });
+
+      res.json({ success: true, message: "Email sent successfully" });
+    } catch (error) {
+      console.error("Contact form error:", error);
+      res.status(500).json({ error: "Failed to send email" });
+    }
+  });
+
+  // Reservation form submission
+  app.post("/api/reservations", async (req, res) => {
+    try {
+      const { name, email, phone, date, time, guests, specialRequests } = req.body;
+
+      if (!name || !email || !phone || !date || !time || !guests) {
+        return res.status(400).json({ error: "Missing required fields" });
+      }
+
+      await resend.emails.send({
+        from: 'Himalayan Fusion Website <onboarding@resend.dev>',
+        to: OWNER_EMAIL,
+        subject: `New Reservation: ${name} - ${date} at ${time}`,
+        html: `
+          <h2>New Reservation Request</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Date:</strong> ${date}</p>
+          <p><strong>Time:</strong> ${time}</p>
+          <p><strong>Number of Guests:</strong> ${guests}</p>
+          ${specialRequests ? `<p><strong>Special Requests:</strong></p><p>${specialRequests.replace(/\n/g, '<br>')}</p>` : ''}
+          <hr>
+          <p style="color: #666; font-size: 12px;">Sent from Himalayan Fusion Restaurant website</p>
+        `,
+      });
+
+      res.json({ success: true, message: "Reservation request sent successfully" });
+    } catch (error) {
+      console.error("Reservation form error:", error);
+      res.status(500).json({ error: "Failed to send reservation request" });
+    }
+  });
 
   const httpServer = createServer(app);
 

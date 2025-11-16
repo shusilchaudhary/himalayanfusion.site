@@ -7,21 +7,45 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function ContactForm() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
+    subject: '',
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Contact form submitted:', formData);
-    toast({
-      title: 'Message Sent!',
-      description: "We'll get back to you within 24 hours.",
-    });
-    setFormData({ name: '', email: '', phone: '', message: '' });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      toast({
+        title: 'Message Sent!',
+        description: "We'll get back to you within 24 hours.",
+      });
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+    } catch (error) {
+      console.error('Failed to send message:', error);
+      toast({
+        title: 'Failed to Send',
+        description: 'Please try again or contact us directly.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -63,6 +87,19 @@ export default function ContactForm() {
           className="mt-1.5 sm:mt-2"
         />
       </div>
+
+      <div>
+        <Label htmlFor="subject" className="text-sm sm:text-base">Subject</Label>
+        <Input
+          id="subject"
+          type="text"
+          value={formData.subject}
+          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+          data-testid="input-subject"
+          className="mt-1.5 sm:mt-2"
+          placeholder="e.g., Catering inquiry"
+        />
+      </div>
       
       <div>
         <Label htmlFor="message" className="text-sm sm:text-base">Message *</Label>
@@ -77,8 +114,8 @@ export default function ContactForm() {
         />
       </div>
       
-      <Button type="submit" size="lg" className="w-full text-sm sm:text-base" data-testid="button-submit">
-        Send Message
+      <Button type="submit" size="lg" className="w-full text-sm sm:text-base" data-testid="button-submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Sending...' : 'Send Message'}
       </Button>
     </form>
   );

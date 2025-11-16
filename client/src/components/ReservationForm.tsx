@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function ReservationForm() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,14 +19,36 @@ export default function ReservationForm() {
     specialRequests: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Reservation submitted:', formData);
-    toast({
-      title: 'Reservation Request Received!',
-      description: "We'll confirm your reservation via email shortly.",
-    });
-    setFormData({ name: '', email: '', phone: '', date: '', time: '', guests: '', specialRequests: '' });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/reservations', {
+        method: 'POST',
+        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to submit reservation');
+      }
+
+      toast({
+        title: 'Reservation Request Received!',
+        description: "We'll confirm your reservation via email shortly.",
+      });
+      setFormData({ name: '', email: '', phone: '', date: '', time: '', guests: '', specialRequests: '' });
+    } catch (error) {
+      console.error('Failed to submit reservation:', error);
+      toast({
+        title: 'Failed to Submit',
+        description: 'Please try again or call us directly.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -144,8 +167,8 @@ export default function ReservationForm() {
         />
       </div>
       
-      <Button type="submit" size="lg" className="w-full text-sm sm:text-base" data-testid="button-submit-reservation">
-        Request Reservation
+      <Button type="submit" size="lg" className="w-full text-sm sm:text-base" data-testid="button-submit-reservation" disabled={isSubmitting}>
+        {isSubmitting ? 'Submitting...' : 'Request Reservation'}
       </Button>
     </form>
   );
